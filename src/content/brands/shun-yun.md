@@ -1,6 +1,6 @@
 ---
 name: "瞬云机场"
-rating: 9.2
+rating: 9.5
 tagline: "ANYCAST 高速节点，直连+专线架构，8.25元/月起全节点无倍率"
 nodeTypes: ["ANYCAST", "IEPL", "Shadowsocks"]
 streamingSupport: ["Netflix", "Disney+", "ChatGPT", "Gemini"]

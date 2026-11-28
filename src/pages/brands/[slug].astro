@@ -2,8 +2,11 @@
 import LandingLayout from '../../layouts/LandingLayout.astro';
 import NewsletterBox from '../../components/NewsletterBox.astro';
 import RelatedPosts from '../../components/RelatedPosts.astro';
+import ProductSchema from '../../components/ProductSchema.astro';
+import BreadcrumbSchema from '../../components/BreadcrumbSchema.astro';
 import { getCollection } from 'astro:content';
 import type { GetStaticPaths } from 'astro';
+import { SITE } from '../../data/site';
 
 export const getStaticPaths = (async () => {
   const brands = await getCollection('brands');
@@ -28,6 +31,8 @@ const hasRating = brand.data.rating > 0;
 const fullStars  = Math.floor(brand.data.rating / 2);
 const halfStar   = brand.data.rating % 2 >= 1;
 const emptyStars = 5 - fullStars - (halfStar ? 1 : 0);
+
+const brandPageUrl = `${SITE.url}/brands/${brand.slug}/`;
 ---
 
 <LandingLayout
@@ -39,6 +44,25 @@ const emptyStars = 5 - fullStars - (halfStar ? 1 : 0);
     { label: brand.data.name },
   ]}
 >
+  <!-- Structured Data -->
+  <ProductSchema
+    slot="head"
+    name={brand.data.name}
+    description={brand.data.tagline ?? `${brand.data.name} 深度评测报告`}
+    url={brandPageUrl}
+    rating={hasRating ? brand.data.rating : undefined}
+    price={brand.data.minPrice}
+    priceCurrency="CNY"
+    availability="InStock"
+  />
+  <BreadcrumbSchema
+    slot="head"
+    items={[
+      { name: '品牌库', url: `${SITE.url}/brands/` },
+      { name: brand.data.name, url: brandPageUrl },
+    ]}
+  />
+
   <!-- Brand header hero box -->
   <div slot="header" class="mb-10">
     <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-brand-950 text-white rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">

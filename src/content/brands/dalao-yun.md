@@ -1,6 +1,6 @@
 ---
 name: "大佬云"
-rating: 9.1
+rating: 9.2
 tagline: "年付60GB活动包96元，月付130GB至600GB可选"
 nodeTypes: ["IPLC", "IEPL"]
 streamingSupport: ["Netflix", "Disney+", "ChatGPT", "TikTok"]

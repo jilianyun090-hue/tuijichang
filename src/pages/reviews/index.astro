@@ -1,12 +1,14 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
+import BreadcrumbSchema from '../../components/BreadcrumbSchema.astro';
 import SectionTitle from '../../components/SectionTitle.astro';
 import HubCard from '../../components/HubCard.astro';
 import BrandCard from '../../components/BrandCard.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import { getCollection } from 'astro:content';
 import { compareBrands } from '../../data/brandOrder';
+import { SITE } from '../../data/site';
 
 const allBrands = await getCollection('brands');
 const featuredBrands = allBrands
@@ -33,6 +35,7 @@ const routes = [
   title="机场推荐与测评排行 2026：VPN机场、梯子和节点实测"
   description="独立汇总2026机场推荐榜、VPN机场品牌资料、机场深度评测和稳定梯子推荐，按线路、价格、速度、节点质量与解锁能力进行比较，并提供测试依据、更新时间和购买前核验入口。"
 >
+  <BreadcrumbSchema items={[{ name: '评测与排行', url: `${SITE.url}/reviews/` }]} />
   <div class="container-xl py-10 lg:py-14">
     <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '评测与排行' }]} />
     <SectionTitle headingLevel={1} title="评测与排行" subtitle="先看结论，再读证据。榜单、品牌资料和深度评测分别承载，避免信息混在同一页面。" tag="REVIEWS" />

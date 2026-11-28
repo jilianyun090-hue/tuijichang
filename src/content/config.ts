@@ -52,4 +52,22 @@ const topics = defineCollection({
   }),
 });
 
-export const collections = { blog, brands, topics };
+// ─── Tools 工具 ─────────────────────────────────────────────
+const tools = defineCollection({
+  type: 'content',
+  schema: z.object({
+    name:           z.string(),
+    description:    z.string().max(200),
+    icon:           z.string().optional(),
+    category:       z.string(), // 'client' | 'utility' | 'resource'
+    platforms:      z.array(z.string()).default([]), // ['Windows', 'macOS', 'iOS', 'Android', 'Linux']
+    featured:       z.boolean().default(false),
+    official:       z.boolean().default(true),
+    downloadLinks:  z.record(z.string()).optional(), // platform: url
+    order:          z.number().default(99),
+    tags:           z.array(z.string()).default([]),
+    updatedDate:    z.coerce.date().optional(),
+  }),
+});
+
+export const collections = { blog, brands, topics, tools };

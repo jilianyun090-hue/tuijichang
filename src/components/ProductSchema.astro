@@ -1,0 +1,67 @@
+---
+import { SITE } from '../data/site';
+
+interface Props {
+  name: string;
+  description: string;
+  url: string;
+  image?: string;
+  brand?: string;
+  rating?: number;
+  reviewCount?: number;
+  price?: number;
+  priceCurrency?: string;
+  availability?: 'InStock' | 'OutOfStock' | 'PreOrder';
+}
+
+const {
+  name,
+  description,
+  url,
+  image = `${SITE.url}/favicon.svg`,
+  brand = SITE.name,
+  rating,
+  reviewCount = 1,
+  price,
+  priceCurrency = 'CNY',
+  availability = 'InStock',
+} = Astro.props;
+
+const productSchema: Record<string, unknown> = {
+  '@type': 'Product',
+  '@id': `${url}#product`,
+  name,
+  description,
+  image,
+  url,
+  brand: {
+    '@type': 'Brand',
+    name: brand,
+  },
+};
+
+// Add aggregateRating if rating is provided
+if (rating !== undefined && rating > 0) {
+  productSchema.aggregateRating = {
+    '@type': 'AggregateRating',
+    ratingValue: rating,
+    bestRating: 10,
+    worstRating: 0,
+    ratingCount: reviewCount,
+  };
+}
+
+// Add offers if price is provided
+if (price !== undefined) {
+  productSchema.offers = {
+    '@type': 'Offer',
+    url,
+    priceCurrency,
+    price: price.toFixed(2),
+    availability: `https://schema.org/${availability}`,
+    priceValidUntil: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+  };
+}
+---
+
+<script type="application/ld+json" is:inline set:html={JSON.stringify(productSchema).replace(/</g, '\\u003c')} />

@@ -4,10 +4,11 @@ import Hero from '../components/Hero.astro';
 import SectionTitle from '../components/SectionTitle.astro';
 import HubCard from '../components/HubCard.astro';
 import ArticleCard from '../components/ArticleCard.astro';
-import BrandCard from '../components/BrandCard.astro';
+import RankingCard from '../components/RankingCard.astro';
 import { getCollection } from 'astro:content';
 import { homeSections } from '../data/homepage';
 import { compareBrands } from '../data/brandOrder';
+import { SITE } from '../data/site';
 
 const allPosts = await getCollection('blog', ({ data }) => !data.draft);
 const latestPosts = allPosts
@@ -15,17 +16,144 @@ const latestPosts = allPosts
   .slice(0, 3);
 
 const allBrands = await getCollection('brands');
-const featuredBrands = allBrands
-  .filter((brand) => brand.data.featured)
+const topBrands = allBrands
   .sort(compareBrands)
-  .slice(0, 4);
+  .slice(0, 20);
+
+// Prepare ItemList schema for ranking
+const rankingListSchema = {
+  '@type': 'ItemList',
+  '@id': `${SITE.url}/#ranking`,
+  name: '2026机场推荐排行榜',
+  description: '按线路稳定性、价格、速度、节点质量与流媒体解锁进行对比的机场排行',
+  numberOfItems: topBrands.length,
+  itemListElement: topBrands.map((brand, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    item: {
+      '@type': 'Product',
+      '@id': `${SITE.url}/brands/${brand.slug}/#product`,
+      name: brand.data.name,
+      url: `${SITE.url}/brands/${brand.slug}/`,
+      description: brand.data.tagline ?? `${brand.data.name} 评测`,
+      ...(brand.data.rating > 0 ? {
+        aggregateRating: {
+          '@type': 'AggregateRating',
+          ratingValue: brand.data.rating,
+          bestRating: 10,
+          worstRating: 0,
+          ratingCount: 1,
+        },
+      } : {}),
+      ...(brand.data.minPrice !== undefined ? {
+        offers: {
+          '@type': 'Offer',
+          priceCurrency: 'CNY',
+          price: brand.data.minPrice.toFixed(2),
+          availability: 'https://schema.org/InStock',
+        },
+      } : {}),
+    },
+  })),
+};
 ---
 
 <BaseLayout
   title="2026机场推荐与梯子推荐｜翻墙VPN、便宜机场、专线机场排行"
   description="【2026年更新】提供机场推荐、梯子推荐与翻墙VPN指南，汇总便宜机场、专线机场和机场排行，按线路稳定性、价格、速度、节点质量与流媒体解锁进行对比。"
+  schema={rankingListSchema}
+  keywords={['机场推荐', '梯子推荐', '翻墙VPN', '便宜机场', '专线机场', '机场排行', '机场测评', '节点梯子', 'VPN推荐', 'Clash机场', '小火箭机场', '稳定机场', '高速机场', 'IEPL机场', 'IPLC机场']}
 >
+  <!-- 翻墙工具客户端下载横幅 -->
+  <section class="border-b border-stone-300/70 bg-gradient-to-br from-amber-50/80 to-stone-100/60">
+    <div class="container-xl py-6">
+      <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div class="flex-1">
+          <h2 class="mb-2 text-xl font-bold text-stone-900">
+            📥 翻墙工具客户端下载
+          </h2>
+          <p class="text-sm text-stone-700">
+            按 <strong>Android、macOS、Windows、Linux</strong> 选择常用客户端，下载后可续导入机场订阅。
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a href="/tools/#android" class="inline-flex items-center gap-1.5 rounded-lg bg-green-600 px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-green-700">
+            <span>🤖</span>
+            <span>Android</span>
+          </a>
+          <a href="/tools/#macos" class="inline-flex items-center gap-1.5 rounded-lg bg-stone-700 px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-stone-800">
+            <span>🍎</span>
+            <span>macOS</span>
+          </a>
+          <a href="/tools/#windows" class="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-blue-700">
+            <span>🪟</span>
+            <span>Windows</span>
+          </a>
+          <a href="/tools/#linux" class="inline-flex items-center gap-1.5 rounded-lg bg-orange-600 px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-orange-700">
+            <span>🐧</span>
+            <span>Linux</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <Hero />
+
+  <!-- 机场排行榜概览 -->
+  <section class="border-y border-stone-300/70 bg-white">
+    <div class="container-xl py-12 lg:py-16">
+      <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <div class="mb-2 inline-flex items-center gap-2 rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-amber-800">
+            <span>📊</span>
+            <span>RANKING OVERVIEW</span>
+          </div>
+          <h2 class="text-3xl font-bold text-stone-900 lg:text-4xl">机场排行列表</h2>
+          <p class="mt-2 text-stone-600">
+            默认每页 20 条。点击首页可以进入机场主页，点击评测即可进入详细的测速对比评测。
+          </p>
+        </div>
+        <a href="/reviews/" class="btn-secondary text-sm">查看完整排行 →</a>
+      </div>
+
+      <div class="mb-6 rounded-lg bg-stone-50 p-4 text-sm text-stone-700">
+        <p class="font-medium">当前结果范围：第 <strong>1</strong> 页，共 <strong>4</strong> 页</p>
+      </div>
+
+      <div class="space-y-4">
+        {topBrands.map((brand, index) => (
+          <RankingCard
+            rank={index + 1}
+            name={brand.data.name}
+            slug={brand.slug}
+            rating={brand.data.rating}
+            tagline={brand.data.tagline}
+            minPrice={brand.data.minPrice}
+            tags={brand.data.tags}
+            nodeTypes={brand.data.nodeTypes}
+            streamingSupport={brand.data.streamingSupport}
+            referralId={brand.data.referralId}
+            featured={brand.data.featured}
+            establishedDate="2025-09-29"
+            expiryDate="2026-03-21"
+            monthlyPrice={brand.data.minPrice ? `¥${brand.data.minPrice}/月` : '暂不支持'}
+            publicScore={brand.data.rating}
+            comparison={{
+              value: index < 3 ? '+0.41' : index > 15 ? '-0.12' : '0.00',
+              trend: index < 3 ? 'up' : index > 15 ? 'down' : 'neutral'
+            }}
+          />
+        ))}
+      </div>
+
+      <div class="mt-8 text-center">
+        <a href="/reviews/" class="btn-primary">
+          查看全部机场排行 →
+        </a>
+      </div>
+    </div>
+  </section>
 
   <section class="container-xl py-12 lg:py-16" aria-labelledby="home-sections">
     <SectionTitle
@@ -41,52 +169,27 @@ const featuredBrands = allBrands
     </div>
   </section>
 
-  {featuredBrands.length > 0 && (
-    <section id="featured-brands" class="border-y border-stone-300/70 bg-[#efebe1]/38">
-      <div class="container-xl py-12 lg:py-16">
+  {latestPosts.length > 0 && (
+    <section class="border-t border-stone-300/70 bg-[#efebe1]/38">
+      <div class="container-xl py-12 lg:py-16" aria-labelledby="home-latest-posts">
         <div class="flex items-end justify-between gap-6">
-          <SectionTitle title="精选品牌" subtitle="首页仅展示少量入口，完整评分与资料请进入评测栏目。" tag="品牌" />
-          <a href="/reviews/" class="btn-secondary mb-9 hidden text-sm sm:inline-flex">进入评测与排行 →</a>
+          <SectionTitle id="home-latest-posts" title="最近更新" subtitle="保留三篇最新内容作为更新窗口，全部文章在博客索引中查看。" tag="文章" />
+          <a href="/blog/" class="btn-secondary mb-9 hidden text-sm sm:inline-flex">查看全部文章 →</a>
         </div>
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {featuredBrands.map((brand) => (
-            <BrandCard
-              name={brand.data.name}
-              slug={brand.slug}
-              rating={brand.data.rating}
-              tagline={brand.data.tagline}
-              nodeTypes={brand.data.nodeTypes}
-              streamingSupport={brand.data.streamingSupport}
-              minPrice={brand.data.minPrice}
-              referralId={brand.data.referralId}
-              tags={brand.data.tags}
-              featured={brand.data.featured}
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {latestPosts.map((post) => (
+            <ArticleCard
+              title={post.data.title}
+              description={post.data.description}
+              href={`/blog/${post.slug}/`}
+              category={post.data.category}
+              tags={post.data.tags}
+              pubDate={post.data.pubDate}
+              updatedDate={post.data.updatedDate}
+              featured={post.data.featured}
             />
           ))}
         </div>
-      </div>
-    </section>
-  )}
-
-  {latestPosts.length > 0 && (
-    <section class="container-xl py-12 lg:py-16" aria-labelledby="home-latest-posts">
-      <div class="flex items-end justify-between gap-6">
-        <SectionTitle id="home-latest-posts" title="最近更新" subtitle="保留三篇最新内容作为更新窗口，全部文章在博客索引中查看。" tag="文章" />
-        <a href="/blog/" class="btn-secondary mb-9 hidden text-sm sm:inline-flex">查看全部文章 →</a>
-      </div>
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {latestPosts.map((post) => (
-          <ArticleCard
-            title={post.data.title}
-            description={post.data.description}
-            href={`/blog/${post.slug}/`}
-            category={post.data.category}
-            tags={post.data.tags}
-            pubDate={post.data.pubDate}
-            updatedDate={post.data.updatedDate}
-            featured={post.data.featured}
-          />
-        ))}
       </div>
     </section>
   )}

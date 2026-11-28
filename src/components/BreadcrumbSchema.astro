@@ -1,0 +1,35 @@
+---
+import { SITE } from '../data/site';
+
+interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+interface Props {
+  items: BreadcrumbItem[];
+}
+
+const { items } = Astro.props;
+
+const breadcrumbList = {
+  '@type': 'BreadcrumbList',
+  '@id': `${SITE.url}${Astro.url.pathname}#breadcrumb`,
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: '首页',
+      item: SITE.url,
+    },
+    ...items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 2,
+      name: item.name,
+      item: item.url,
+    })),
+  ],
+};
+---
+
+<script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbList).replace(/</g, '\\u003c')} />

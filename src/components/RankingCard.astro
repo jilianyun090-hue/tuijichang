@@ -1,0 +1,187 @@
+---
+interface Props {
+  rank: number;
+  name: string;
+  slug: string;
+  rating: number;
+  tagline?: string;
+  minPrice?: number;
+  tags: string[];
+  nodeTypes?: string[];
+  streamingSupport?: string[];
+  referralId?: string;
+  featured?: boolean;
+  establishedDate?: string;
+  expiryDate?: string;
+  monthlyPrice?: string;
+  publicScore?: number;
+  comparison?: {
+    value: string;
+    trend: 'up' | 'down' | 'neutral';
+  };
+}
+
+const {
+  rank,
+  name,
+  slug,
+  rating,
+  tagline,
+  minPrice,
+  tags,
+  nodeTypes = [],
+  streamingSupport = [],
+  referralId,
+  featured,
+  establishedDate,
+  expiryDate,
+  monthlyPrice,
+  publicScore,
+  comparison,
+} = Astro.props;
+
+// 计算评分颜色
+function getRatingColor(rating: number): string {
+  if (rating >= 9.0) return 'text-emerald-600';
+  if (rating >= 8.0) return 'text-green-600';
+  if (rating >= 7.0) return 'text-yellow-600';
+  return 'text-orange-600';
+}
+
+// 计算评分背景色
+function getRatingBgColor(rating: number): string {
+  if (rating >= 9.0) return 'bg-emerald-600';
+  if (rating >= 8.0) return 'bg-green-600';
+  if (rating >= 7.0) return 'bg-yellow-600';
+  return 'bg-orange-600';
+}
+---
+
+<div class="group relative rounded-xl border border-stone-300/70 bg-white transition-all hover:shadow-lg">
+  <div class="grid gap-6 p-6 lg:grid-cols-[auto_1fr_auto]">
+    <!-- Rank Badge -->
+    <div class="flex flex-col items-center justify-center">
+      <div class="mb-2 flex h-20 w-20 flex-col items-center justify-center rounded-xl bg-stone-900 text-white shadow-md lg:h-24 lg:w-24">
+        <span class="text-xs font-medium uppercase tracking-wider opacity-70">RANK</span>
+        <span class="text-3xl font-bold lg:text-4xl">#{rank}</span>
+      </div>
+      <div class={`mt-3 rounded-full px-3 py-1 text-xs font-bold text-white ${getRatingBgColor(rating)}`}>
+        <span class="text-lg">{rating.toFixed(2)}</span>
+      </div>
+      {comparison && (
+        <div class={`mt-2 text-xs ${comparison.trend === 'up' ? 'text-emerald-600' : comparison.trend === 'down' ? 'text-red-600' : 'text-stone-500'}`}>
+          {comparison.trend === 'up' && '↑'}
+          {comparison.trend === 'down' && '↓'}
+          {comparison.value}
+        </div>
+      )}
+    </div>
+
+    <!-- Main Content -->
+    <div class="min-w-0 space-y-4">
+      <!-- Title and Badge -->
+      <div class="flex flex-wrap items-start gap-3">
+        <h3 class="text-2xl font-bold text-stone-900">
+          <a href={`/brands/${slug}/`} class="hover:text-stone-700">
+            {name}
+          </a>
+        </h3>
+        {featured && (
+          <span class="inline-flex items-center gap-1 rounded-md bg-amber-100 px-2.5 py-1 text-xs font-medium text-amber-800">
+            ✨ 正常
+          </span>
+        )}
+      </div>
+
+      <!-- Description -->
+      {tagline && (
+        <p class="text-sm leading-relaxed text-stone-700">
+          {tagline}
+        </p>
+      )}
+
+      <!-- Info Grid -->
+      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {establishedDate && (
+          <div class="rounded-lg bg-stone-50 px-3 py-2">
+            <div class="text-xs text-stone-500">成立日期</div>
+            <div class="font-semibold text-stone-900">{establishedDate}</div>
+          </div>
+        )}
+        {expiryDate && (
+          <div class="rounded-lg bg-stone-50 px-3 py-2">
+            <div class="text-xs text-stone-500">收录日期</div>
+            <div class="font-semibold text-stone-900">{expiryDate}</div>
+          </div>
+        )}
+        {monthlyPrice && (
+          <div class="rounded-lg bg-stone-50 px-3 py-2">
+            <div class="text-xs text-stone-500">月付价格</div>
+            <div class="font-semibold text-stone-900">{monthlyPrice}</div>
+          </div>
+        )}
+        {publicScore && (
+          <div class="rounded-lg bg-stone-50 px-3 py-2">
+            <div class="text-xs text-stone-500">公开分数</div>
+            <div class="font-semibold text-stone-900">{publicScore.toFixed(2)}</div>
+          </div>
+        )}
+      </div>
+
+      <!-- Tags -->
+      <div class="flex flex-wrap gap-2">
+        {tags.slice(0, 6).map(tag => (
+          <span class="inline-flex items-center rounded-full bg-stone-100 px-3 py-1 text-xs font-medium text-stone-700">
+            {tag}
+          </span>
+        ))}
+        {nodeTypes.slice(0, 3).map(type => (
+          <span class="inline-flex items-center rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700">
+            {type}
+          </span>
+        ))}
+      </div>
+
+      <!-- Streaming Support -->
+      {streamingSupport.length > 0 && (
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-medium text-stone-600">解锁支持:</span>
+          {streamingSupport.slice(0, 5).map(platform => (
+            <span class="inline-flex items-center rounded-md bg-purple-50 px-2 py-1 text-xs font-medium text-purple-700">
+              {platform}
+            </span>
+          ))}
+        </div>
+      )}
+    </div>
+
+    <!-- Action Panel -->
+    <div class="flex flex-col gap-3 lg:min-w-[180px]">
+      <div class="rounded-lg border border-stone-200 bg-stone-50/50 p-4 text-center">
+        <div class="mb-1 text-xs text-stone-500">操作入口</div>
+        <div class="mb-3 text-sm text-stone-600">
+          先访问首页，再结合<a href="/reviews/" class="text-blue-600 hover:underline">测评报告</a>完成判断。
+        </div>
+        {referralId && (
+          <a
+            href={`/go/${referralId}/`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-stone-900 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-stone-800"
+          >
+            <span>订阅查看</span>
+            <span>↗</span>
+          </a>
+        )}
+      </div>
+
+      <a
+        href={`/brands/${slug}/`}
+        class="inline-flex items-center justify-center gap-2 rounded-lg border border-stone-300 bg-white px-4 py-2.5 text-sm font-medium text-stone-700 transition-colors hover:bg-stone-50"
+      >
+        <span>查看测评报告</span>
+        <span>→</span>
+      </a>
+    </div>
+  </div>
+</div>

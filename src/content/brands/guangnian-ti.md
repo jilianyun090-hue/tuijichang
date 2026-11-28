@@ -1,6 +1,6 @@
 ---
 name: "光年梯"
-rating: 9.5
+rating: 9.7
 tagline: "全线 IPLC 专线，7.42元/月起高峰期满速不降速"
 nodeTypes: ["IPLC", "Shadowsocks", "V2Ray"]
 streamingSupport: ["Netflix", "YouTube", "ChatGPT"]

@@ -68,15 +68,12 @@ const isNavActive = (item: (typeof mainNav)[number]) =>
                       href={child.href}
                       aria-current={pathMatches(child.href) ? 'page' : undefined}
                       class:list={[
-                        'group/item grid grid-cols-[34px_1fr] gap-3 px-3 py-3 transition-colors duration-200',
+                        'group/item px-3 py-3 transition-colors duration-200',
                         pathMatches(child.href)
                           ? 'bg-brand-50 text-brand-800'
                           : 'text-stone-600 hover:bg-[#f0eee6] hover:text-ink'
                       ]}
                     >
-                      <span class="flex h-8 w-8 items-center justify-center rounded-full border border-brand-200 font-serif text-sm text-brand-700 transition-colors group-hover/item:border-brand-500 group-hover/item:bg-brand-100">
-                        {child.mark}
-                      </span>
                       <span>
                         <span class="block text-sm font-semibold">{child.label}</span>
                         <span class="mt-0.5 block text-[11px] leading-relaxed text-stone-500">{child.description}</span>
@@ -126,7 +123,6 @@ const isNavActive = (item: (typeof mainNav)[number]) =>
                     <div class="grid grid-cols-2 gap-2 pb-3">
                       {item.children.map((child) => (
                         <a href={child.href} class="flex items-center gap-2 py-2 text-xs text-stone-600 hover:text-brand-700">
-                          <span class="font-serif text-brand-600">{child.mark}</span>
                           {child.label}
                         </a>
                       ))}

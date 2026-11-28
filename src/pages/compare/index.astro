@@ -1,9 +1,11 @@
 ---
 import LandingLayout    from '../../layouts/LandingLayout.astro';
 import ComparisonTable  from '../../components/ComparisonTable.astro';
+import BreadcrumbSchema from '../../components/BreadcrumbSchema.astro';
 import SectionTitle     from '../../components/SectionTitle.astro';
 import { getCollection } from 'astro:content';
 import { compareBrands } from '../../data/brandOrder';
+import { SITE } from '../../data/site';
 
 const allBrands = await getCollection('brands');
 const sorted = allBrands.sort(compareBrands);
@@ -36,6 +38,7 @@ const tableRowLinks = sorted.map((b) =>
     { label: '横向对比' },
   ]}
 >
+  <BreadcrumbSchema slot="head" items={[{ name: '横向对比', url: `${SITE.url}/compare/` }]} />
   <div slot="header" class="mb-10">
     <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-brand-100 text-brand-700 mb-3">
       站内排序评分

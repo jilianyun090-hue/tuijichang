@@ -1,0 +1,244 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionTitle from '../../components/SectionTitle.astro';
+import { getCollection } from 'astro:content';
+
+const allTools = await getCollection('tools');
+
+const clientTools = allTools
+  .filter(tool => tool.data.category === 'client')
+  .sort((a, b) => a.data.order - b.data.order);
+
+const platforms = {
+  'Windows': clientTools.filter(t => t.data.platforms.includes('Windows')),
+  'macOS': clientTools.filter(t => t.data.platforms.includes('macOS')),
+  'iOS': clientTools.filter(t => t.data.platforms.includes('iOS')),
+  'Android': clientTools.filter(t => t.data.platforms.includes('Android')),
+  'Linux': clientTools.filter(t => t.data.platforms.includes('Linux')),
+};
+---
+
+<BaseLayout
+  title="机场工具导航 - 翻墙客户端下载与使用教程"
+  description="提供 Windows、macOS、iOS、Android、Linux 各平台翻墙客户端下载链接与使用教程，包括 Clash、V2Ray、Shadowrocket 等主流工具。"
+>
+  <div class="border-b border-stone-300/70 bg-[#efebe1]/38">
+    <div class="container-xl py-16 lg:py-20">
+      <h1 class="mb-4 text-4xl font-bold text-stone-900 lg:text-5xl">
+        机场工具导航
+      </h1>
+      <p class="max-w-3xl text-lg text-stone-700">
+        汇总各平台翻墙客户端下载链接与使用教程。选择适合您设备的工具，快速开始使用机场服务。
+      </p>
+    </div>
+  </div>
+
+  <div class="container-xl py-12 lg:py-16">
+    <!-- 翻墙工具客户端下载横幅 -->
+    <section class="mb-12 rounded-2xl border border-stone-300/70 bg-gradient-to-br from-amber-50/80 to-stone-100/60 p-8 shadow-sm">
+      <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+        <div class="flex-1">
+          <h2 class="mb-3 text-2xl font-bold text-stone-900">
+            📥 翻墙工具客户端下载
+          </h2>
+          <p class="text-base text-stone-700">
+            按 <strong>Android、macOS、Windows、Linux</strong> 选择常用客户端，下载后可续导入机场订阅。
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="#android" class="inline-flex items-center gap-2 rounded-lg bg-green-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-green-700">
+            <span>🤖</span>
+            <span>Android</span>
+          </a>
+          <a href="#macos" class="inline-flex items-center gap-2 rounded-lg bg-stone-700 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-stone-800">
+            <span>🍎</span>
+            <span>macOS</span>
+          </a>
+          <a href="#windows" class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-700">
+            <span>🪟</span>
+            <span>Windows</span>
+          </a>
+          <a href="#linux" class="inline-flex items-center gap-2 rounded-lg bg-orange-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-orange-700">
+            <span>🐧</span>
+            <span>Linux</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Android 客户端 -->
+    {platforms.Android.length > 0 && (
+      <section id="android" class="mb-12 scroll-mt-24">
+        <SectionTitle title="Android 客户端" subtitle="适用于 Android 手机和平板的翻墙工具" tag="Android" />
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {platforms.Android.map(tool => (
+            <div class="group rounded-xl border border-stone-300/70 bg-white p-6 shadow-sm transition-all hover:shadow-md">
+              <div class="mb-3 flex items-center gap-3">
+                <span class="text-3xl">{tool.data.icon}</span>
+                <h3 class="text-xl font-bold text-stone-900">{tool.data.name}</h3>
+              </div>
+              <p class="mb-4 text-sm text-stone-600">{tool.data.description}</p>
+              <div class="flex flex-wrap gap-2">
+                {tool.data.downloadLinks?.Android && (
+                  <a
+                    href={tool.data.downloadLinks.Android}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 rounded-lg bg-green-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-green-700"
+                  >
+                    <span>📥</span>
+                    <span>下载</span>
+                  </a>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- macOS 客户端 -->
+    {platforms.macOS.length > 0 && (
+      <section id="macos" class="mb-12 scroll-mt-24">
+        <SectionTitle title="macOS 客户端" subtitle="适用于 Mac 电脑的翻墙工具" tag="macOS" />
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {platforms.macOS.map(tool => (
+            <div class="group rounded-xl border border-stone-300/70 bg-white p-6 shadow-sm transition-all hover:shadow-md">
+              <div class="mb-3 flex items-center gap-3">
+                <span class="text-3xl">{tool.data.icon}</span>
+                <h3 class="text-xl font-bold text-stone-900">{tool.data.name}</h3>
+              </div>
+              <p class="mb-4 text-sm text-stone-600">{tool.data.description}</p>
+              <div class="flex flex-wrap gap-2">
+                {tool.data.downloadLinks?.macOS && (
+                  <a
+                    href={tool.data.downloadLinks.macOS}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 rounded-lg bg-stone-700 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-stone-800"
+                  >
+                    <span>📥</span>
+                    <span>下载</span>
+                  </a>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- Windows 客户端 -->
+    {platforms.Windows.length > 0 && (
+      <section id="windows" class="mb-12 scroll-mt-24">
+        <SectionTitle title="Windows 客户端" subtitle="适用于 Windows 电脑的翻墙工具" tag="Windows" />
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {platforms.Windows.map(tool => (
+            <div class="group rounded-xl border border-stone-300/70 bg-white p-6 shadow-sm transition-all hover:shadow-md">
+              <div class="mb-3 flex items-center gap-3">
+                <span class="text-3xl">{tool.data.icon}</span>
+                <h3 class="text-xl font-bold text-stone-900">{tool.data.name}</h3>
+              </div>
+              <p class="mb-4 text-sm text-stone-600">{tool.data.description}</p>
+              <div class="flex flex-wrap gap-2">
+                {tool.data.downloadLinks?.Windows && (
+                  <a
+                    href={tool.data.downloadLinks.Windows}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700"
+                  >
+                    <span>📥</span>
+                    <span>下载</span>
+                  </a>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- iOS 客户端 -->
+    {platforms.iOS.length > 0 && (
+      <section id="ios" class="mb-12 scroll-mt-24">
+        <SectionTitle title="iOS 客户端" subtitle="适用于 iPhone 和 iPad 的翻墙工具" tag="iOS" />
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {platforms.iOS.map(tool => (
+            <div class="group rounded-xl border border-stone-300/70 bg-white p-6 shadow-sm transition-all hover:shadow-md">
+              <div class="mb-3 flex items-center gap-3">
+                <span class="text-3xl">{tool.data.icon}</span>
+                <h3 class="text-xl font-bold text-stone-900">{tool.data.name}</h3>
+              </div>
+              <p class="mb-4 text-sm text-stone-600">{tool.data.description}</p>
+              <div class="flex flex-wrap gap-2">
+                {tool.data.downloadLinks?.iOS && (
+                  <a
+                    href={tool.data.downloadLinks.iOS}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 rounded-lg bg-blue-500 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-600"
+                  >
+                    <span>📥</span>
+                    <span>App Store</span>
+                  </a>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- Linux 客户端 -->
+    {platforms.Linux.length > 0 && (
+      <section id="linux" class="mb-12 scroll-mt-24">
+        <SectionTitle title="Linux 客户端" subtitle="适用于 Linux 系统的翻墙工具" tag="Linux" />
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {platforms.Linux.map(tool => (
+            <div class="group rounded-xl border border-stone-300/70 bg-white p-6 shadow-sm transition-all hover:shadow-md">
+              <div class="mb-3 flex items-center gap-3">
+                <span class="text-3xl">{tool.data.icon}</span>
+                <h3 class="text-xl font-bold text-stone-900">{tool.data.name}</h3>
+              </div>
+              <p class="mb-4 text-sm text-stone-600">{tool.data.description}</p>
+              <div class="flex flex-wrap gap-2">
+                {tool.data.downloadLinks?.Linux && (
+                  <a
+                    href={tool.data.downloadLinks.Linux}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 rounded-lg bg-orange-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-orange-700"
+                  >
+                    <span>📥</span>
+                    <span>下载</span>
+                  </a>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- 使用教程提示 -->
+    <section class="rounded-xl border border-stone-300/70 bg-amber-50/50 p-8">
+      <h2 class="mb-4 text-xl font-bold text-stone-900">📖 新手使用指南</h2>
+      <div class="space-y-3 text-sm text-stone-700">
+        <p><strong>1. 选择客户端：</strong>根据您的设备系统选择对应的翻墙工具下载。</p>
+        <p><strong>2. 获取订阅：</strong>从机场服务商获取订阅链接或节点配置。</p>
+        <p><strong>3. 导入配置：</strong>在客户端中导入订阅链接或添加节点。</p>
+        <p><strong>4. 选择节点：</strong>从节点列表中选择一个延迟低的节点。</p>
+        <p><strong>5. 开始使用：</strong>启用系统代理或全局模式，开始科学上网。</p>
+      </div>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href="/guides/" class="btn-primary text-sm">
+          查看详细教程 →
+        </a>
+        <a href="/reviews/" class="btn-secondary text-sm">
+          推荐机场列表 →
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,6 +1,6 @@
 ---
 name: "云图机场"
-rating: 9.3
+rating: 9.6
 tagline: "金融级专线传输，24H保证稳定，全节点1倍率无扣费陷阱"
 nodeTypes: ["IEPL", "Shadowsocks", "Trojan"]
 streamingSupport: ["Netflix", "Disney+", "YouTube", "ChatGPT", "TikTok"]

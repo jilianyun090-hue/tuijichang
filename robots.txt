@@ -1,30 +1,9 @@
-# Allow all crawlers by default
 User-agent: *
 Allow: /
+Disallow: /go/
 
-# Domestic AI & Search Engine Crawlers
-User-agent: Bytespider
-User-agent: Bytespider-AI
-User-agent: Baiduspider
-User-agent: YisouSpider
-User-agent: Sogou web spider
-User-agent: 360Spider
-User-agent: DeepSeek-Bot
-Allow: /
+# 搜索与 AI 爬虫均继承上述通配规则：
+# 允许抓取公开内容，但不抓取推广跳转路由。
 
-# International AI & Search Engine Crawlers
-User-agent: GPTBot
-User-agent: ChatGPT-User
-User-agent: Google-Extended
-User-agent: Claude-Web
-User-agent: ClaudeBot
-User-agent: PerplexityBot
-User-agent: Applebot
-User-agent: Applebot-Extended
-User-agent: Meta-ExternalAgent
-User-agent: Meta-ExternalFetcher
-User-agent: cohere-ai
-User-agent: CCBot
-Allow: /
-
-Sitemap: https://tizibest.com/sitemap.xml
+# ── Sitemap ────────────────────────────────────────────────
+Sitemap: https://tuijichang.org/sitemap.xml

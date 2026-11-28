@@ -1,6 +1,6 @@
 ---
 name: "可信云"
-rating: 9.0
+rating: 9.3
 tagline: "全 IEPL 专线，8元/月起不限速不限制设备数量"
 nodeTypes: ["IEPL", "Shadowsocks", "Trojan"]
 streamingSupport: ["Netflix", "Disney+", "ChatGPT"]

@@ -1,6 +1,6 @@
 ---
 name: "极连云"
-rating: 9.6
+rating: 9.8
 tagline: "高性价比 IEPL 专线，8元/月起全节点1倍率不限速"
 nodeTypes: ["IEPL", "Trojan", "Shadowsocks"]
 streamingSupport: ["Netflix", "YouTube", "ChatGPT", "Gemini"]

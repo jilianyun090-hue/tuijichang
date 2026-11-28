@@ -1,0 +1,33 @@
+---
+import { SITE } from '../data/site';
+
+interface FAQItem {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  items: FAQItem[];
+}
+
+const { items } = Astro.props;
+
+if (items.length === 0) {
+  throw new Error('FAQSchema requires at least one FAQ item');
+}
+
+const faqSchema = {
+  '@type': 'FAQPage',
+  '@id': `${SITE.url}${Astro.url.pathname}#faq`,
+  mainEntity: items.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
+};
+---
+
+<script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema).replace(/</g, '\\u003c')} />
