@@ -1,9 +1,9 @@
 ---
 title: "Clash 完全使用教程：从入门到精通（2026最新版）"
-description: "详细讲解 Clash 系列客户端的安装、配置、使用和优化，涵盖 Windows、macOS、Android、iOS 全平台，帮助新手快速上手科学上网。"
+description: "2026最新版 Clash 完全使用教程，系统讲解 Clash Verge Rev、ClashX 与安卓端安装下载、飞机场节点订阅导入、Mihomo 内核规则分流、url-test 自动测速排序及 TUN 模式配置，助新手快速上手。"
 pubDate: 2026-10-08
-updatedDate: 2026-11-17
-category: "教程"
+updatedDate: 2026-12-03
+category: "tutorial"
 tags: ["Clash", "教程", "科学上网", "翻墙", "VPN", "代理"]
 author: "推机场评测团队"
 featured: true

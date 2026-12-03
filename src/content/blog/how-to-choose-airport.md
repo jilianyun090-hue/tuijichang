@@ -1,9 +1,9 @@
 ---
 title: "如何选择适合自己的机场？完整决策框架（2026版）"
-description: "从使用场景、预算、技术要求到风险控制，系统性地帮助你找到最适合的翻墙机场服务，避开选购陷阱。"
+description: "面向2026新手与进阶用户的机场选购完整决策框架：从日常浏览、4K流媒体、ChatGPT/Claude与游戏等真实场景出发，结合预算、IEPL/IPLC线路选择、月付与年付风险控制及防跑路核验步骤，帮你避开选购陷阱。"
 pubDate: 2026-10-09
-updatedDate: 2026-11-17
-category: "决策"
+updatedDate: 2026-12-03
+category: "decision"
 tags: ["机场选择", "购买指南", "决策", "科学上网", "翻墙"]
 author: "推机场评测团队"
 featured: true

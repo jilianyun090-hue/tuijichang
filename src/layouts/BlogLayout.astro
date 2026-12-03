@@ -36,6 +36,7 @@ function formatDate(d: Date) {
 
 const breadcrumbSchema = {
   '@type': 'BreadcrumbList',
+  '@id': `${new URL(Astro.url.pathname, Astro.site).href}#breadcrumb`,
   itemListElement: breadcrumbs.map((item, index) => ({
     '@type': 'ListItem',
     position: index + 1,
@@ -43,6 +44,21 @@ const breadcrumbSchema = {
     ...(item.href ? { item: new URL(item.href, Astro.site).href } : {}),
   })),
 };
+
+const validFaqs = faqs.filter((item) => item.question.trim() && item.answer.trim());
+const faqSchema = validFaqs.length > 0
+  ? {
+      '@type': 'FAQPage',
+      '@id': `${new URL(Astro.url.pathname, Astro.site).href}#faq`,
+      mainEntity: validFaqs.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: { '@type': 'Answer', text: item.answer },
+      })),
+    }
+  : null;
+
+const mergedSchema = [breadcrumbSchema, ...(faqSchema ? [faqSchema] : [])];
 ---
 
 <BaseLayout
@@ -54,7 +70,7 @@ const breadcrumbSchema = {
   author={author}
   keywords={tags}
   articleSection={category}
-  schema={breadcrumbSchema}
+  schema={mergedSchema}
 >
   <div class="container-xl py-12 lg:py-16">
     <div class="mx-auto max-w-[820px]">
@@ -123,10 +139,10 @@ const breadcrumbSchema = {
         </div>
 
         <!-- FAQ section -->
-        {faqs.length > 0 && (
+        {validFaqs.length > 0 && (
           <section class="mt-12" aria-labelledby="article-faq-heading">
             <h2 id="article-faq-heading" class="text-xl font-bold text-slate-900 mb-6">常见问题</h2>
-            <FAQ items={faqs} />
+            <FAQ items={validFaqs} schema={false} />
           </section>
         )}
       </article>

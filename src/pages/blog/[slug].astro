@@ -1,9 +1,7 @@
 ---
-import BlogLayout   from '../../layouts/BlogLayout.astro';
-import BreadcrumbSchema from '../../components/BreadcrumbSchema.astro';
+import BlogLayout from '../../layouts/BlogLayout.astro';
 import { getCollection } from 'astro:content';
 import { getCategoryBySlug } from '../../data/categories';
-import { SITE } from '../../data/site';
 import type { GetStaticPaths } from 'astro';
 
 export const getStaticPaths = (async () => {
@@ -24,8 +22,6 @@ const related = allPosts
   .filter((p) => p.slug !== post.slug && p.data.category === post.data.category)
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
-
-const postUrl = `${SITE.url}/blog/${post.slug}/`;
 ---
 
 <BlogLayout
@@ -38,6 +34,7 @@ const postUrl = `${SITE.url}/blog/${post.slug}/`;
   author={post.data.author}
   referralId={post.data.category === 'ai' ? post.data.referralId : undefined}
   relatedPosts={related}
+  faqs={post.data.faqs}
   breadcrumbs={[
     { label: '首页', href: '/' },
     { label: '博客', href: '/blog/' },
@@ -45,13 +42,5 @@ const postUrl = `${SITE.url}/blog/${post.slug}/`;
     { label: post.data.title },
   ]}
 >
-  <BreadcrumbSchema
-    slot="head"
-    items={[
-      { name: '博客', url: `${SITE.url}/blog/` },
-      { name: category?.label ?? post.data.category, url: `${SITE.url}/category/${post.data.category}/` },
-      { name: post.data.title, url: postUrl },
-    ]}
-  />
   <Content />
 </BlogLayout>

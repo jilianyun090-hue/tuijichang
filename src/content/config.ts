@@ -15,6 +15,10 @@ const blog = defineCollection({
     draft:       z.boolean().default(false),
     heroImage:   z.string().optional(),
     referralId:  z.string().optional(), // 对应 redirects.ts 中的 id
+    faqs:        z.array(z.object({
+      question: z.string(),
+      answer:   z.string(),
+    })).default([]),
   }),
 });
 

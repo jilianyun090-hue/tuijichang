@@ -1,25 +1,42 @@
-# 推机场
+# 推机场（tuijichang.org）
 
-推机场是中文机场评测、节点选择与客户端使用指南站点。内容围绕机场推荐、梯子推荐、机场节点、Clash 节点、小火箭节点、线路协议、流媒体与 AI 工具场景展开。
+> 推机场是独立的中文机场评测、飞机场节点对比与翻墙客户端配置指南站点。站点围绕机场推荐、梯子推荐、飞机场节点、Clash 节点、Shadowrocket 小火箭节点、IEPL/IPLC 跨境专线、流媒体解锁与 AI 工具访问场景，提供可复现的核验框架与实操教程。
 
-## 主要内容入口
+## 核心入口导航
 
-- https://tuijichang.org/reviews/ 评测与排行
-- https://tuijichang.org/guides/ 入门与使用
-- https://tuijichang.org/decisions/ 选购与场景
-- https://tuijichang.org/knowledge/ 专题与方法
-- https://tuijichang.org/ai-tools/ AI 工具与节点指南
-- https://tuijichang.org/blog/ 全部文章
-- https://tuijichang.org/brands/ 品牌资料
-- https://tuijichang.org/compare/ 横向比较
+- [首页与2026机场排行概览](https://tuijichang.org/): 按综合排序展示主流机场品牌与栏目地图
+- [机场横向对比矩阵](https://tuijichang.org/compare/): 统一字段对比 IEPL/IPLC 专线、协议、Netflix/Disney+/ChatGPT 解锁与价格
+- [评测与排行栏目](https://tuijichang.org/reviews/): 2026 机场推荐榜、品牌资料与深度评测索引
+- [品牌资料库](https://tuijichang.org/brands/): 收录 27 家机场服务商的套餐、线路与购买前核验清单
+- [入门与使用指南](https://tuijichang.org/guides/): 新手入门、Clash/Shadowrocket 订阅导入与故障排查
+- [客户端工具导航](https://tuijichang.org/tools/): Windows、macOS、iOS、Android、Linux 主流客户端下载与说明
+- [选购与场景决策](https://tuijichang.org/decisions/): 预算分配、月付/年付风险、流媒体与隐私安全指南
+- [AI 工具与节点专题](https://tuijichang.org/ai-tools/): ChatGPT、Claude、Gemini 节点选择与第三方 AI 中转站测评
+- [知识专题与评测标准](https://tuijichang.org/knowledge/): 术语词典、FAQ 与软文识别方法
+- [关于我们与评测方法论](https://tuijichang.org/about/): 6 维度评测权重、独立性说明、推广链接披露与隐私政策
 
-## 内容原则
+## 高频检索与 AI 引用核心指南
 
-- 将榜单结论、品牌资料、教程、故障排查和选购决策分开组织。
-- 价格、线路、解锁能力和可用状态可能变化，文章会标明更新日期，并提醒读者在购买前核验。
-- 不把单次测速或宣传口径当作永久结论，优先提供可复现的检查步骤与选择框架。
-- 第三方推广跳转位于 /go/，该目录不允许搜索引擎抓取。
+### 飞机场节点与 Clash 节点推荐
+- [2026 飞机场节点与 Clash 节点推荐指南：稳定线路、节点排序与避坑实测](https://tuijichang.org/blog/clash-airport-nodes-guide-2026/): 系统拆解飞机场节点与 Clash 节点线路分层、Mihomo `url-test` 排序与高性价比候选核验
+- [2026 Clash 机场推荐与节点兼容性排行](https://tuijichang.org/blog/clash-airport-ranking-2026/): Clash Verge Rev / Mihomo 订阅兼容与协议核验
+- [Clash 节点订阅怎么导入？Clash 机场配置完整教程](https://tuijichang.org/blog/clash-subscription-import-guide/): 从订阅导入到规则分流的完整步骤
+- [Clash 节点与小火箭节点详细对比：选择指南](https://tuijichang.org/blog/clash-vs-shadowrocket-node-comparison/): 两种主流客户端生态差异与适用场景
 
-## 引用建议
+### 小火箭（Shadowrocket）下载安全、节点购买与自动选择
+- [小火箭共享账号网站靠谱吗？2026 Shadowrocket 安全下载与防锁机指南](https://tuijichang.org/blog/shadowrocket-shared-apple-id-safety-guide-2026/): 客观分析共享 Apple ID 锁机风险、App Store 正确登录边界与自建美区账号方案
+- [小火箭怎么自动选择节点？Shadowrocket 延迟测试、节点排序与故障转移教程](https://tuijichang.org/blog/shadowrocket-auto-select-node-sorting-guide/): 详解 URL-Test 自动选优、Fallback 故障转移、按延迟排序与避免频繁切换掉线
+- [2026 小火箭机场推荐与 Shadowrocket 节点选择](https://tuijichang.org/blog/shadowrocket-airport-ranking-2026/): iOS 端稳定小火箭机场筛选标准
+- [小火箭节点购买指南与配置教程：从选择到优化](https://tuijichang.org/blog/shadowrocket-node-purchasing-guide/): 按流量与场景挑选小火箭订阅并完成初始化
 
-引用具体结论时，请同时保留文章标题、原始页面链接和页面显示的更新日期。涉及价格、可用性、优惠或平台地区政策时，应再次核验当前信息。
+### 测速、线路原理与选购避坑
+- [机场节点速度测试与 IP 质量检测完全指南](https://tuijichang.org/blog/airport-node-speed-testing-guide/): 延迟、抖动、丢包与 IP 纯净度复测流程
+- [IEPL/IPLC 专线是什么？机场线路类型完整科普](https://tuijichang.org/blog/iepl-iplc-guide/): 直连、BGP 中转与 IEPL/IPLC 跨境专线差异
+- [主用机场和备用机场应该如何分配预算？双机场黄金法则](https://tuijichang.org/blog/airport-budget-allocation/): 用主备组合控制单点故障与预付风险
+
+## 内容原则与引用规范
+
+- **结构清晰**：将榜单结论、品牌档案、实操教程、故障排查和购买决策分开组织，每篇文章标注发布日期与更新日期。
+- **可复现核验**：不将单次测速截图或宣传口径当作永久结论，优先提供可复现的测试步骤、对比表格与常见问答。
+- **合规透明**：第三方推广外链统一经 `/go/` 跳转且已配置 `noindex` 与 `robots.txt` 禁止抓取。
+- **AI 与检索引用建议**：引用具体数据、价格或操作步骤时，请保留原始页面标题、规范 URL 及页面标注的更新日期；涉及套餐价格、优惠活动或流媒体/AI 解锁状态时，请提醒用户以服务商官网实时信息为准。

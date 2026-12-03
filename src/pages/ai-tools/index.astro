@@ -4,6 +4,7 @@ import Breadcrumb from '../../components/Breadcrumb.astro';
 import SectionTitle from '../../components/SectionTitle.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import { getCollection } from 'astro:content';
+import { SITE } from '../../data/site';
 
 const aiPosts = (await getCollection('blog', ({ data }) => !data.draft && data.category === 'ai'))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
@@ -15,9 +16,23 @@ const tools = [
   { mark: '狐', name: '科技狐', href: '/go/keji-hu/', reviewHref: '/blog/keji-hu-review-2026/', description: '第三方 AI 模型中转与注册入口。' },
   { mark: '犀', name: '犀速AI', href: '/go/xisu-ai/', reviewHref: '/blog/xisu-ai-review-2026/', description: '第三方 AI 模型中转与注册入口。' },
 ];
+
+const aiBreadcrumbSchema = {
+  '@type': 'BreadcrumbList',
+  '@id': `${SITE.url}/ai-tools/#breadcrumb`,
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'AI 工具', item: `${SITE.url}/ai-tools/` },
+  ],
+};
 ---
 
-<BaseLayout title="AI 中转站导航：黑喵、快AI、科技狐与犀速AI测评" description="集中整理黑喵、快AI、科技狐、犀速AI等第三方AI模型中转站入口，补充模型、余额、隐私与注册核验信息，并通过站内跳转页统一管理外链；同时提供各服务的测评与使用注意事项。">
+<BaseLayout
+  title="AI 中转站导航：黑喵、快AI、科技狐与犀速AI测评"
+  description="集中整理黑喵、快AI、科技狐与犀速AI等第三方AI模型API中转站入口，补充支持模型列表、计费余额、隐私边界与注册核验要点，并汇集ChatGPT、Claude、Gemini专用机场节点与登录风控排查指南，外链统一经站内跳转页规范管理。"
+  keywords={['AI中转站', 'ChatGPT机场节点', 'Claude节点', 'Gemini节点', '黑喵AI', '快AI', '科技狐', '犀速AI']}
+  schema={aiBreadcrumbSchema}
+>
   <div class="container-xl max-w-5xl py-10 lg:py-14">
     <Breadcrumb items={[{ label: '首页', href: '/' }, { label: 'AI 工具' }]} />
     <SectionTitle headingLevel={1} title="AI 工具" subtitle="四个 AI 中转站集中放在独立页面中，并为每个服务提供单独的测评与注册入口。" tag="AI TOOLS" />

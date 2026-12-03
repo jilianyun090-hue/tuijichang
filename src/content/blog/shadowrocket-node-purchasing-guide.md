@@ -1,8 +1,8 @@
 ---
 title: "小火箭节点购买指南与配置教程：从选择到优化"
-description: "详细讲解如何选购小火箭节点、对比机场套餐、导入订阅、测试性能，以及常见配置问题排查。"
+description: "2026小火箭节点购买与 Shadowrocket 配置完整指南：详解 iOS 小火箭机场套餐怎么选、IEPL专线与中转线路对比、订阅链接导入、延迟测速与自动选择节点优化，以及常见断连与无法更新订阅问题排查步骤。"
 pubDate: 2026-11-29
-updatedDate: 2026-11-29
+updatedDate: 2026-12-03
 category: "airport"
 tags: ["小火箭节点", "小火箭购买", "Shadowrocket", "节点选择", "机场推荐", "iOS梯子"]
 author: "推机场评测团队"

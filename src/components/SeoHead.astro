@@ -36,10 +36,37 @@ const canonicalURL = canonical
   ? new URL(canonical, SITE.url).href
   : new URL(Astro.url.pathname, SITE.url).href;
 const ogImageURL = new URL(ogImage, SITE.url).href;
-const descriptionDetails = keywords.slice(0, 3).join('、');
-const seoDescription = type === 'article' && description.length < 80
-  ? `${description} 另含${descriptionDetails || articleSection || '相关主题'}的核验要点、实操步骤与常见问题，方便按设备和使用场景进行对照。`
-  : description;
+
+// Ensure every indexable page satisfies Bing's meta description sweet spot (110–155 chars)
+function buildSeoDescription(raw: string): string {
+  const base = raw.trim().replace(/\s+/g, ' ');
+  if (base.length >= 110 && base.length <= 158) return base;
+
+  if (base.length > 158) {
+    return `${base.slice(0, 155).replace(/[，、；：,\s]+$/, '')}…`;
+  }
+
+  const kwText = keywords.slice(0, 3).join('、');
+  const topicText = kwText || articleSection || (title ? title.split(/[：:|｜\-—]/)[0].trim() : '机场节点与线路');
+  const suffix = type === 'article'
+    ? `本文结合实测维度拆解${topicText}的关键指标、操作步骤、延迟与稳定性核验方法及常见避坑建议，帮助按设备和网络场景快速判断。`
+    : `页面汇集${topicText}相关对比资料、线路协议说明、客户端配置与购买前核验清单，辅助按预算与使用场景做出理性选择。`;
+
+  const punct = /[。！？.!?]$/.test(base) ? '' : '。';
+  let combined = `${base}${punct}${suffix}`;
+  if (combined.length > 156) {
+    const shortSuffix = type === 'article'
+      ? `涵盖${topicText}核心指标、配置步骤、节点核验与常见问题解答。`
+      : `提供${topicText}参数对比、配置参考与购买前核验要点。`;
+    combined = `${base}${punct}${shortSuffix}`;
+  }
+  if (combined.length > 158) {
+    return `${combined.slice(0, 155).replace(/[，、；：,\s]+$/, '')}…`;
+  }
+  return combined;
+}
+
+const seoDescription = buildSeoDescription(description);
 
 type JsonLdNode = Record<string, unknown>;
 
@@ -52,6 +79,16 @@ const organizationSchema: JsonLdNode = {
   '@id': organizationId,
   name: SITE.name,
   url: SITE.url,
+  description: SITE.description,
+  publishingPrinciples: `${SITE.url}/about/#criteria`,
+  knowsAbout: [
+    '机场推荐',
+    '飞机场节点',
+    'Clash 节点与配置',
+    'Shadowrocket 小火箭节点',
+    'IEPL/IPLC 跨境专线',
+    '流媒体与 AI 工具节点解锁',
+  ],
   logo: {
     '@type': 'ImageObject',
     url: new URL('/favicon.svg', SITE.url).href,
@@ -68,6 +105,11 @@ const websiteSchema: JsonLdNode = {
   publisher: { '@id': organizationId },
 };
 
+const speakableSpec: JsonLdNode = {
+  '@type': 'SpeakableSpecification',
+  cssSelector: ['h1', 'article header p', '.prose-cn > p:first-of-type'],
+};
+
 const pageSchema: JsonLdNode = type === 'article'
   ? {
       '@type': 'Article',
@@ -78,11 +120,15 @@ const pageSchema: JsonLdNode = type === 'article'
       mainEntityOfPage: { '@id': webpageId },
       image: [ogImageURL],
       inLanguage: SITE.lang,
+      isAccessibleForFree: true,
+      speakable: speakableSpec,
       ...(pubDate ? { datePublished: pubDate.toISOString() } : {}),
       ...(pubDate || updatedDate
         ? { dateModified: (updatedDate ?? pubDate)?.toISOString() }
         : {}),
-      author: { '@type': 'Organization', name: author },
+      author: author === SITE.author
+        ? { '@id': organizationId }
+        : { '@type': 'Organization', name: author },
       publisher: { '@id': organizationId },
       ...(articleSection ? { articleSection } : {}),
       ...(keywords.length > 0 ? { keywords } : {}),
@@ -96,6 +142,7 @@ const pageSchema: JsonLdNode = type === 'article'
       inLanguage: SITE.lang,
       isPartOf: { '@id': websiteId },
       about: { '@id': organizationId },
+      speakable: speakableSpec,
     };
 
 const webpageSchema: JsonLdNode | null = type === 'article'
@@ -152,6 +199,7 @@ const serializedJsonLD = JSON.stringify(jsonLD).replace(/</g, '\\u003c');
 <meta name="keywords"    content={keywords.length > 0 ? keywords.join(', ') : SITE.keywords} />
 <meta name="author"      content={SITE.author} />
 <link rel="canonical"    href={canonicalURL} />
+<link rel="alternate"    type="text/plain" title="LLMs.txt 站点知识索引" href={`${SITE.url}/llms.txt`} />
 <meta
   name="robots"
   content={noindex
@@ -180,10 +228,12 @@ const serializedJsonLD = JSON.stringify(jsonLD).replace(/</g, '\\u003c');
 <meta name="twitter:image:alt"   content={title ?? SITE.name} />
 {SITE.twitterHandle && <meta name="twitter:site" content={SITE.twitterHandle} />}
 
-<!-- Article Dates -->
+<!-- Article Dates & Taxonomy -->
 {pubDate     && <meta property="article:published_time" content={pubDate.toISOString()} />}
 {updatedDate && <meta property="article:modified_time"  content={updatedDate.toISOString()} />}
 {type === 'article' && <meta property="article:author" content={author} />}
+{type === 'article' && articleSection && <meta property="article:section" content={articleSection} />}
+{type === 'article' && keywords.slice(0, 6).map((kw) => <meta property="article:tag" content={kw} />)}
 
 <!-- Theme Color -->
 <meta name="theme-color" content={SITE.themeColor} />

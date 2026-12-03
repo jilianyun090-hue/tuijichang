@@ -28,6 +28,7 @@ const {
 } = Astro.props;
 
 const productSchema: Record<string, unknown> = {
+  '@context': 'https://schema.org',
   '@type': 'Product',
   '@id': `${url}#product`,
   name,

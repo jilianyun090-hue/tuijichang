@@ -2,8 +2,6 @@
 import LandingLayout from '../../layouts/LandingLayout.astro';
 import NewsletterBox from '../../components/NewsletterBox.astro';
 import RelatedPosts from '../../components/RelatedPosts.astro';
-import ProductSchema from '../../components/ProductSchema.astro';
-import BreadcrumbSchema from '../../components/BreadcrumbSchema.astro';
 import { getCollection } from 'astro:content';
 import type { GetStaticPaths } from 'astro';
 import { SITE } from '../../data/site';
@@ -33,35 +31,56 @@ const halfStar   = brand.data.rating % 2 >= 1;
 const emptyStars = 5 - fullStars - (halfStar ? 1 : 0);
 
 const brandPageUrl = `${SITE.url}/brands/${brand.slug}/`;
+const brandDescription = `${brand.data.name}（2026年资料）：${brand.data.tagline ?? `${brand.data.name}深度评测与套餐介绍`}。完整整理套餐价格、飞机场节点覆盖、Clash与小火箭协议支持、晚高峰稳定性、流媒体与ChatGPT解锁表现及购买前核验要点，供候选对比参考，请以官网最新公告为准。`;
+
+const productSchema: Record<string, unknown> = {
+  '@type': 'Product',
+  '@id': `${brandPageUrl}#product`,
+  name: brand.data.name,
+  description: brandDescription,
+  image: `${SITE.url}${SITE.ogImage}`,
+  url: brandPageUrl,
+  category: '机场代理与跨境网络节点服务',
+  brand: {
+    '@type': 'Brand',
+    name: brand.data.name,
+  },
+  ...(hasRating
+    ? {
+        aggregateRating: {
+          '@type': 'AggregateRating',
+          ratingValue: brand.data.rating,
+          bestRating: 10,
+          worstRating: 0,
+          ratingCount: 1,
+        },
+      }
+    : {}),
+  ...(brand.data.minPrice !== undefined
+    ? {
+        offers: {
+          '@type': 'Offer',
+          url: brandPageUrl,
+          priceCurrency: 'CNY',
+          price: brand.data.minPrice.toFixed(2),
+          availability: 'https://schema.org/InStock',
+        },
+      }
+    : {}),
+};
 ---
 
 <LandingLayout
   title={`${brand.data.name} 品牌资料 - 2026 套餐、节点与价格信息`}
-  description={`${brand.data.tagline ?? `${brand.data.name} 深度评测报告`}，整理套餐价格、机场节点、线路协议、稳定性、流媒体解锁与购买前核验要点；说明仅供候选对比，评分不代表官方认证，套餐及服务状态请以官网公告为准。`}
+  description={brandDescription}
+  keywords={[brand.data.name, `${brand.data.name}评测`, ...brand.data.tags, ...brand.data.nodeTypes]}
+  schema={productSchema}
   breadcrumbs={[
     { label: '首页', href: '/' },
     { label: '品牌库', href: '/brands/' },
     { label: brand.data.name },
   ]}
 >
-  <!-- Structured Data -->
-  <ProductSchema
-    slot="head"
-    name={brand.data.name}
-    description={brand.data.tagline ?? `${brand.data.name} 深度评测报告`}
-    url={brandPageUrl}
-    rating={hasRating ? brand.data.rating : undefined}
-    price={brand.data.minPrice}
-    priceCurrency="CNY"
-    availability="InStock"
-  />
-  <BreadcrumbSchema
-    slot="head"
-    items={[
-      { name: '品牌库', url: `${SITE.url}/brands/` },
-      { name: brand.data.name, url: brandPageUrl },
-    ]}
-  />
 
   <!-- Brand header hero box -->
   <div slot="header" class="mb-10">

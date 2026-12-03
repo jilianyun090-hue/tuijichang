@@ -6,6 +6,7 @@ import SectionTitle from '../../components/SectionTitle.astro';
 import Breadcrumb   from '../../components/Breadcrumb.astro';
 import { getCollection } from 'astro:content';
 import { categories, getCategoryBySlug } from '../../data/categories';
+import { SITE } from '../../data/site';
 import type { GetStaticPaths } from 'astro';
 
 export const getStaticPaths = (async () => {
@@ -22,11 +23,25 @@ const allPosts = await getCollection('blog', ({ data }) => !data.draft);
 const filtered = allPosts
   .filter((p) => p.data.category === catSlug)
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const categoryBreadcrumbSchema = {
+  '@type': 'BreadcrumbList',
+  '@id': `${SITE.url}/category/${encodeURIComponent(catSlug)}/#breadcrumb`,
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: '博客', item: `${SITE.url}/blog/` },
+    { '@type': 'ListItem', position: 3, name: cat?.label ?? catSlug, item: `${SITE.url}/category/${encodeURIComponent(catSlug)}/` },
+  ],
+};
 ---
 
 <BaseLayout
   title={cat ? `${cat.label}：机场推荐、VPN 节点与实用指南` : `${catSlug} 文章`}
-  description={cat ? `${cat.description} 本页收录 ${filtered.length} 篇对应文章，包含选购判断、配置步骤与延伸阅读。请结合自己的设备和网络环境核验套餐及线路信息。` : `${catSlug} 分类下的全部评测文章。`}
+  description={cat
+    ? `${cat.description} 本栏目共收录 ${filtered.length} 篇深度文章，系统覆盖2026机场推荐、飞机场节点实测、Clash与小火箭配置步骤、晚高峰稳定性核验及购买避坑指南，请结合个人设备与网络环境对照参考。`
+    : `浏览 ${catSlug} 分类下共 ${filtered.length} 篇机场与VPN评测、节点配置及实用排查指南，按更新时间排序方便快速查阅。`}
+  keywords={cat ? [cat.label, '机场推荐', '飞机场节点', 'Clash节点', '小火箭节点'] : [catSlug, '机场推荐']}
+  schema={categoryBreadcrumbSchema}
   noindex={filtered.length < 2}
 >
   <div class="container-xl py-10 lg:py-14">

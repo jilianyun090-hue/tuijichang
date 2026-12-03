@@ -8,9 +8,10 @@ interface BreadcrumbItem {
 
 interface Props {
   items: BreadcrumbItem[];
+  schema?: boolean;
 }
 
-const { items } = Astro.props;
+const { items, schema = false } = Astro.props;
 const currentURL = new URL(Astro.url.pathname, SITE.url).href;
 
 const breadcrumbSchema = {
@@ -55,4 +56,6 @@ const serializedBreadcrumbSchema = JSON.stringify(breadcrumbSchema).replace(/</g
   </ol>
 </nav>
 
-<script type="application/ld+json" is:inline set:html={serializedBreadcrumbSchema} />
+{schema && (
+  <script type="application/ld+json" is:inline set:html={serializedBreadcrumbSchema} />
+)}

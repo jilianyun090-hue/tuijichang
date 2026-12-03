@@ -3,14 +3,26 @@ import BaseLayout    from '../../layouts/BaseLayout.astro';
 import TopicCluster  from '../../components/TopicCluster.astro';
 import SectionTitle  from '../../components/SectionTitle.astro';
 import { getCollection } from 'astro:content';
+import { SITE } from '../../data/site';
 
 const allTopics = await getCollection('topics', ({ data }) => !data.draft);
 const sorted = allTopics.sort((a, b) => a.data.order - b.data.order);
+
+const topicsBreadcrumbSchema = {
+  '@type': 'BreadcrumbList',
+  '@id': `${SITE.url}/topics/#breadcrumb`,
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: '专题大厅', item: `${SITE.url}/topics/` },
+  ],
+};
 ---
 
 <BaseLayout
   title="机场与 VPN 知识专题：流媒体、配置、安全与评测方法"
-  description="系统整理机场推荐、VPN机场、机场节点、流媒体解锁、客户端配置、隐私安全与评测方法，按专题连续阅读，并查看术语说明、判断步骤和相关教程，方便对照核验方法与使用场景。"
+  description="系统整理2026机场推荐、VPN机场、飞机场节点、Netflix与Disney+流媒体解锁、Clash与小火箭Shadowrocket客户端配置、隐私安全与评测方法专题，按知识集群连续阅读术语说明、判断步骤与实操教程，方便结合设备场景核验。"
+  keywords={['机场专题', '流媒体解锁', 'Clash配置', 'Shadowrocket小火箭', '隐私安全', '机场评测方法']}
+  schema={topicsBreadcrumbSchema}
 >
   <div class="container-xl py-10 lg:py-14">
     <SectionTitle

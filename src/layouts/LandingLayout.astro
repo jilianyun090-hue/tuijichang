@@ -8,16 +8,43 @@ interface Props {
   description?: string;
   breadcrumbs?: { label: string; href?: string }[];
   showCta?:     boolean;
+  keywords?:    string[];
+  schema?:      Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
-  title, description, 
+  title, description,
   breadcrumbs,
   showCta = true,
+  keywords,
+  schema,
 } = Astro.props;
+
+const breadcrumbSchema = breadcrumbs && breadcrumbs.length > 0
+  ? {
+      '@type': 'BreadcrumbList',
+      '@id': `${new URL(Astro.url.pathname, Astro.site).href}#breadcrumb`,
+      itemListElement: breadcrumbs.map((item, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: item.label,
+        ...(item.href ? { item: new URL(item.href, Astro.site).href } : {}),
+      })),
+    }
+  : null;
+
+const mergedSchema = [
+  ...(breadcrumbSchema ? [breadcrumbSchema] : []),
+  ...(schema ? (Array.isArray(schema) ? schema : [schema]) : []),
+];
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout
+  title={title}
+  description={description}
+  keywords={keywords}
+  schema={mergedSchema.length > 0 ? mergedSchema : undefined}
+>
   <div class="container-xl py-12 lg:py-16">
 
     {breadcrumbs && breadcrumbs.length > 0 && (

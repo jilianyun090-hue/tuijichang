@@ -1,7 +1,6 @@
 ---
 import LandingLayout    from '../../layouts/LandingLayout.astro';
 import ComparisonTable  from '../../components/ComparisonTable.astro';
-import BreadcrumbSchema from '../../components/BreadcrumbSchema.astro';
 import SectionTitle     from '../../components/SectionTitle.astro';
 import { getCollection } from 'astro:content';
 import { compareBrands } from '../../data/brandOrder';
@@ -28,17 +27,31 @@ const tableRows = sorted.map((b) => [
 const tableRowLinks = sorted.map((b) =>
   b.data.referralId ? `/go/${b.data.referralId}/` : undefined
 );
+
+const compareListSchema = {
+  '@type': 'ItemList',
+  '@id': `${SITE.url}/compare/#itemlist`,
+  name: `2026 机场横向对比矩阵（共 ${sorted.length} 家）`,
+  numberOfItems: sorted.length,
+  itemListElement: sorted.slice(0, 20).map((brand, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: brand.data.name,
+    url: `${SITE.url}/brands/${brand.slug}/`,
+  })),
+};
 ---
 
 <LandingLayout
   title={`2026 机场横向对比：${sorted.length} 家 VPN 机场线路、价格与评分`}
-  description="用统一字段横向对比主流VPN机场品牌，查看 IEPL/IPLC 专线、协议支持、机场节点、流媒体与 ChatGPT 解锁、套餐价格与综合评分。"
+  description={`用统一参数横向对比 ${sorted.length} 家主流翻墙VPN与飞机场节点品牌，直观查看 IEPL/IPLC 专线过境、SS/Trojan/VMess/VLESS 协议支持、Clash 与小火箭节点兼容、Netflix/Disney+/ChatGPT 原生解锁、月付起价与站内综合评分。`}
+  keywords={['机场横向对比', '机场排行', 'IEPL专线机场', 'IPLC机场', 'Clash机场', '小火箭机场', '流媒体解锁机场']}
+  schema={compareListSchema}
   breadcrumbs={[
     { label: '首页', href: '/' },
     { label: '横向对比' },
   ]}
 >
-  <BreadcrumbSchema slot="head" items={[{ name: '横向对比', url: `${SITE.url}/compare/` }]} />
   <div slot="header" class="mb-10">
     <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-brand-100 text-brand-700 mb-3">
       站内排序评分

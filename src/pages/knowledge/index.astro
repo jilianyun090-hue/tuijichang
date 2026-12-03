@@ -6,6 +6,7 @@ import HubCard from '../../components/HubCard.astro';
 import TopicCluster from '../../components/TopicCluster.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import { getCollection } from 'astro:content';
+import { SITE } from '../../data/site';
 
 const topics = (await getCollection('topics', ({ data }) => !data.draft))
   .sort((a, b) => a.data.order - b.data.order);
@@ -21,9 +22,23 @@ const routes = [
   { mark: '尺', title: '评测方法论', description: '了解本站如何评估稳定性、速度、覆盖与性价比。', href: '/about/#criteria', meta: '公开标准' },
   { mark: '典', title: '机场术语词典', description: '集中解释机场、节点、专线、协议与客户端常用概念。', href: '/blog/airport-terms-dictionary/', meta: '概念速查' },
 ];
+
+const knowledgeBreadcrumbSchema = {
+  '@type': 'BreadcrumbList',
+  '@id': `${SITE.url}/knowledge/#breadcrumb`,
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: '专题与方法', item: `${SITE.url}/knowledge/` },
+  ],
+};
 ---
 
-<BaseLayout title="机场知识与评测方法：常见问题、术语和核验指南" description="独立整理机场与VPN知识专题、机场评价核验、常见问题、评测方法论和软文识别指南，建立可连续阅读的知识结构，帮助核对线路术语、信息来源和评价依据。">
+<BaseLayout
+  title="机场知识与评测方法：常见问题、术语和核验指南"
+  description="系统整理机场与翻墙VPN知识专题、IEPL与IPLC线路术语词典、SS/VMess/VLESS/Trojan协议对比、机场评价核验方法、常见FAQ问答与软文识别指南，建立可连续阅读的结构化知识库，帮助读者独立核对节点指标、信息来源与评测依据。"
+  keywords={['机场术语', '机场FAQ', '评测方法论', '线路术语', '软文识别', '节点知识库']}
+  schema={knowledgeBreadcrumbSchema}
+>
   <div class="container-xl py-10 lg:py-14">
     <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '专题与方法' }]} />
     <SectionTitle headingLevel={1} title="专题与方法" subtitle="把知识专题、常见问题和评测标准从首页拆出，形成可持续扩展的独立知识区。" tag="KNOWLEDGE" />

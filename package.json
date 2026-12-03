@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro build && node scripts/generate-sitemap.js && node scripts/submit-indexnow.js",
+    "build": "astro build && node scripts/generate-sitemap.js",
+    "indexnow": "node scripts/submit-indexnow.js",
+    "indexnow:dry": "node scripts/submit-indexnow.js --dry-run",
     "content:audit": "node scripts/audit-content-seo.mjs",
     "preview": "astro preview",
     "astro": "astro"

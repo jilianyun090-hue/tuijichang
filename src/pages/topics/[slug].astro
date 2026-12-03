@@ -26,7 +26,8 @@ const related = allPosts
 
 <LandingLayout
   title={`${topic.data.title}：机场推荐、VPN 节点与使用方法`}
-  description={`${topic.data.description} 汇总机场推荐、VPN机场、机场节点与客户端使用方法，按专题持续更新。`}
+  description={`${topic.data.description} 本专题汇总${topic.data.title}相关的机场推荐、飞机场节点、线路稳定性核验及 Clash 与小火箭客户端配置方法，按使用场景持续更新。`}
+  keywords={[topic.data.title, ...topic.data.tags]}
   breadcrumbs={[
     { label: '首页', href: '/' },
     { label: '专题', href: '/topics/' },

@@ -17,6 +17,7 @@ if (items.length === 0) {
 }
 
 const faqSchema = {
+  '@context': 'https://schema.org',
   '@type': 'FAQPage',
   '@id': `${SITE.url}${Astro.url.pathname}#faq`,
   mainEntity: items.map((item) => ({

@@ -4,6 +4,7 @@ import ArticleCard from '../../components/ArticleCard.astro';
 import Breadcrumb  from '../../components/Breadcrumb.astro';
 import SectionTitle from '../../components/SectionTitle.astro';
 import { getCollection } from 'astro:content';
+import { SITE } from '../../data/site';
 import type { GetStaticPaths } from 'astro';
 
 export const getStaticPaths = (async () => {
@@ -21,11 +22,23 @@ const allPosts = await getCollection('blog', ({ data }) => !data.draft);
 const filtered = allPosts
   .filter((p) => p.data.tags.includes(tag))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const tagBreadcrumbSchema = {
+  '@type': 'BreadcrumbList',
+  '@id': `${SITE.url}/tag/${encodeURIComponent(tag)}/#breadcrumb`,
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: '博客', item: `${SITE.url}/blog/` },
+    { '@type': 'ListItem', position: 3, name: `#${tag}`, item: `${SITE.url}/tag/${encodeURIComponent(tag)}/` },
+  ],
+};
 ---
 
 <BaseLayout
   title={`${tag}：机场推荐、VPN 节点与使用指南`}
-  description={`围绕“${tag}”整理 ${filtered.length} 篇相关内容，涵盖实际测评、套餐和节点信息、使用教程与常见问题。请结合设备、网络环境和实际用途核验最新信息，并留意文章更新时间及服务商公告。`}
+  description={`围绕「${tag}」专题整理 ${filtered.length} 篇2026最新实测与教程内容，全面涵盖机场推荐对比、套餐与节点线路参数、Clash与小火箭Shadowrocket导入优化及常见故障排查。请结合设备系统、网络运营商与服务商最新公告核验信息。`}
+  keywords={[tag, '机场推荐', '飞机场节点', 'Clash节点', '小火箭节点']}
+  schema={tagBreadcrumbSchema}
   noindex={filtered.length < 4}
 >
   <div class="container-xl py-10 lg:py-14">

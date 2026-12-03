@@ -5,6 +5,7 @@ import SectionTitle from '../../components/SectionTitle.astro';
 import HubCard from '../../components/HubCard.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import { getCollection } from 'astro:content';
+import { SITE } from '../../data/site';
 
 const allPosts = await getCollection('blog', ({ data }) => !data.draft);
 const decisionCategories = ['decision', 'streaming', 'security'];
@@ -20,9 +21,23 @@ const routes = [
   { mark: '影', title: '流媒体与 AI', description: '围绕 Netflix、ChatGPT 等场景检查 IP 与解锁能力。', href: '/category/streaming/', meta: `${count('streaming')} 篇` },
   { mark: '安', title: '安全与隐私', description: '了解账号、日志、支付和使用边界中的安全问题。', href: '/category/security/', meta: `${count('security')} 篇` },
 ];
+
+const decisionsBreadcrumbSchema = {
+  '@type': 'BreadcrumbList',
+  '@id': `${SITE.url}/decisions/#breadcrumb`,
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: '选购与场景', item: `${SITE.url}/decisions/` },
+  ],
+};
 ---
 
-<BaseLayout title="机场选购与使用场景：预算、续费、流媒体和隐私决策" description="按预算、续费周期、机场套餐、流媒体与AI使用、安全隐私等具体场景整理机场选购和风险判断指南，并比较付款风险、设备限制和服务条款，帮助先明确需求再核对候选服务。">
+<BaseLayout
+  title="机场选购与使用场景：预算、续费、流媒体和隐私决策"
+  description="按预算分配、月付与年付续费周期、主备机场套餐搭配、Netflix与Disney+流媒体解锁、ChatGPT与Claude原生IP需求及账号安全隐私等具体场景，系统整理机场选购与防跑路风险判断指南，帮助对比付款风险、设备限制与服务条款后再做决策。"
+  keywords={['机场选购', '机场套餐', '主备机场', '流媒体解锁', 'ChatGPT机场', '机场安全隐私', '防跑路指南']}
+  schema={decisionsBreadcrumbSchema}
+>
   <div class="container-xl py-10 lg:py-14">
     <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '选购与场景' }]} />
     <SectionTitle headingLevel={1} title="选购与场景" subtitle="先确定预算和用途，再看品牌。把购买决策、流媒体和安全问题拆分为独立内容路径。" tag="DECISIONS" />

@@ -5,6 +5,7 @@ import SectionTitle from '../../components/SectionTitle.astro';
 import HubCard from '../../components/HubCard.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import { getCollection } from 'astro:content';
+import { SITE } from '../../data/site';
 
 const allPosts = await getCollection('blog', ({ data }) => !data.draft);
 const guideCategories = ['beginner', 'tutorial', 'tools', 'troubleshoot'];
@@ -20,9 +21,23 @@ const routes = [
   { mark: '器', title: '客户端工具', description: 'Clash Verge、Shadowrocket、Sing-box 等工具使用说明。', href: '/category/tools/', meta: `${count('tools')} 篇` },
   { mark: '诊', title: '故障排查', description: '处理节点超时、DNS 污染和部分应用无法联网等问题。', href: '/category/troubleshoot/', meta: `${count('troubleshoot')} 篇` },
 ];
+
+const guidesBreadcrumbSchema = {
+  '@type': 'BreadcrumbList',
+  '@id': `${SITE.url}/guides/#breadcrumb`,
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: '入门与使用', item: `${SITE.url}/guides/` },
+  ],
+};
 ---
 
-<BaseLayout title="机场入门与使用：新手指南、Clash配置和故障排查" description="从机场新手入门到机场订阅导入、Clash与小火箭配置、工具使用和连接故障排查，按学习阶段整理独立教程栏目，提供可跟随的设置步骤与异常处理建议。">
+<BaseLayout
+  title="机场入门与使用：新手指南、Clash配置和故障排查"
+  description="面向新手与进阶用户的科学上网与机场使用教程总览，涵盖机场订阅导入、Clash Verge Rev与小火箭Shadowrocket自动选择节点及节点排序、分流规则、TUN模式设置与连接超时故障排查，按学习阶段提供可复现的实操步骤与避坑建议。"
+  keywords={['机场教程', 'Clash配置教程', '小火箭教程', '小火箭怎么自动选择节点', '节点排序', '订阅导入', '故障排查']}
+  schema={guidesBreadcrumbSchema}
+>
   <div class="container-xl py-10 lg:py-14">
     <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '入门与使用' }]} />
     <SectionTitle headingLevel={1} title="入门与使用" subtitle="从第一次连接到日常维护，每类教程都有独立入口，不需要在综合文章列表中反复筛选。" tag="GUIDES" />

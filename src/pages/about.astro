@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FAQ        from '../components/FAQ.astro';
+import { SITE }   from '../data/site';
 
 const criteria = [
   { name: '连接稳定性', weight: '30%', desc: '连续 30 天监控丢包率与断连频率，取加权均值。' },
@@ -25,11 +26,33 @@ const faqs = [
     answer: '本站不收集个人信息，不使用 Cookie 追踪，不集成任何第三方广告 SDK。唯一的数据收集是通过订阅邮件（可选）。',
   },
 ];
+
+const aboutSchemas = [
+  {
+    '@type': 'BreadcrumbList',
+    '@id': `${SITE.url}/about/#breadcrumb`,
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: '关于我们', item: `${SITE.url}/about/` },
+    ],
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${SITE.url}/about/#faq`,
+    mainEntity: faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  },
+];
 ---
 
 <BaseLayout
   title="关于推机场：机场评测标准、隐私政策与免责声明"
-  description="了解推机场如何整理机场推荐、VPN机场与节点测评，查看评分方法、独立性说明、推广链接披露、免责声明和隐私政策，并确认本站排序评分不代表测速认证。"
+  description="了解推机场如何独立整理2026机场推荐、VPN机场与飞机场节点测评，查看连接稳定性、晚高峰峰值速度、节点覆盖与流媒体解锁六大评分维度、独立性声明、推广外链披露、无追踪隐私政策与免责声明，并确认站内排序评分不代表官方测速认证，购前请复核官网。"
+  keywords={['关于推机场', '机场评测标准', '独立性声明', '隐私政策', '免责声明']}
+  schema={aboutSchemas}
 >
   <div class="container-xl py-10 lg:py-14 max-w-4xl mx-auto">
 
@@ -104,7 +127,7 @@ const faqs = [
     <!-- FAQ -->
     <section>
       <h2 class="text-2xl font-bold text-slate-900 mb-6">常见问题</h2>
-      <FAQ items={faqs} />
+      <FAQ items={faqs} schema={false} />
     </section>
   </div>
 </BaseLayout>
