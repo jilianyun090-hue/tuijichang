@@ -5,6 +5,7 @@ import SectionTitle from '../components/SectionTitle.astro';
 import HubCard from '../components/HubCard.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import RankingCard from '../components/RankingCard.astro';
+import FAQ from '../components/FAQ.astro';
 import { getCollection } from 'astro:content';
 import { homeSections } from '../data/homepage';
 import { compareBrands } from '../data/brandOrder';
@@ -12,87 +13,154 @@ import { SITE } from '../data/site';
 
 const allPosts = await getCollection('blog', ({ data }) => !data.draft);
 const latestPosts = allPosts
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-  .slice(0, 3);
+  .sort((a, b) => (b.data.updatedDate ?? b.data.pubDate).valueOf() - (a.data.updatedDate ?? a.data.pubDate).valueOf())
+  .slice(0, 6);
 
 const allBrands = await getCollection('brands');
 const topBrands = allBrands
   .sort(compareBrands)
-  .slice(0, 20);
+  .slice(0, 10);
 
-// Prepare ItemList schema for ranking
-const rankingListSchema = {
-  '@type': 'ItemList',
-  '@id': `${SITE.url}/#ranking`,
-  name: '2026机场推荐排行榜',
-  description: '按线路稳定性、价格、速度、节点质量与流媒体解锁进行对比的机场排行',
-  numberOfItems: topBrands.length,
-  itemListElement: topBrands.map((brand, index) => ({
-    '@type': 'ListItem',
-    position: index + 1,
-    item: {
-      '@type': 'Product',
-      '@id': `${SITE.url}/brands/${brand.slug}/#product`,
+const scenarioMatrix = [
+  {
+    scenario: '日常浏览与轻度办公',
+    route: '三网优化 BGP 中转或入门 IEPL',
+    budget: '¥8–15 / 月（50–100GB）',
+    checks: '优先核对是否 1 倍率扣费、客户端导入是否顺畅，先月付验证本地运营商适配度。',
+    guideLabel: '新手选购全流程',
+    guideHref: '/blog/airport-selection-guide-2026/',
+  },
+  {
+    scenario: '跨境远程办公与视频会议',
+    route: '多入口冗余 IEPL / IPLC 专线 + 备用机场',
+    budget: '¥20–40 / 月（主备 7:3 分配）',
+    checks: '重点实测晚高峰 20:00–22:30 丢包率与抖动，而非白天单次下载峰值速度。',
+    guideLabel: '晚高峰稳定性测试',
+    guideHref: '/blog/stable-airport-2026/',
+  },
+  {
+    scenario: 'ChatGPT / Claude / Gemini AI 工具',
+    route: '新加坡、日本或美国固定纯净出口节点',
+    budget: '¥12–30 / 月',
+    checks: '保持客户端规则固定地区出口，避免频繁切换国家或共用高风险数据中心 IP 触发验证。',
+    guideLabel: 'AI 地区与 IP 指南',
+    guideHref: '/blog/ai-airport-region-guide/',
+  },
+  {
+    scenario: 'Netflix / Disney+ 4K 流媒体',
+    route: '带原生 IP 或稳定解锁维护的专线节点',
+    budget: '¥15–30 / 月（150GB+）',
+    checks: '解锁状态会随平台策略动态变化，购买前先月付验证非自制剧播放与晚高峰持续吞吐。',
+    guideLabel: '流媒体解锁专题',
+    guideHref: '/topics/streaming-unlock-guide/',
+  },
+  {
+    scenario: 'iPhone / 多设备家庭共用',
+    route: '兼容 Clash + Shadowrocket 且无严格设备锁的订阅',
+    budget: '¥15–35 / 月',
+    checks: '核对同时在线设备数与出口 IP 上限，避免“不限设备”背后隐含严格并发或公平使用限制。',
+    guideLabel: '多设备与客户端专题',
+    guideHref: '/topics/client-configuration-guide/',
+  },
+];
+
+const routeComparison = [
+  {
+    type: '公网直连',
+    path: '本地宽带 → 公网国际出口 → 海外服务器',
+    cost: '¥5–10 / 月',
+    pros: '价格门槛最低，适合极轻度查阅资料或作为临时备用。',
+    risks: '晚高峰国际出口拥堵明显，延迟波动大，遇到线路干扰时易断流。',
+  },
+  {
+    type: 'BGP / 国内中转',
+    path: '本地宽带 → 国内中转入口 → 公网优化跨境 → 海外落地',
+    cost: '¥8–18 / 月',
+    pros: '性价比均衡，三网接入较友好，日常网页、影音和一般开发体验较稳。',
+    risks: '跨境段仍受上游拥堵或突发波动影响，极低价套餐易出现晚高峰超售。',
+  },
+  {
+    type: 'IEPL / IPLC 专线',
+    path: '本地宽带 → 国内入口 → 跨境点对点专线 → 海外落地',
+    cost: '¥12–40+ / 月',
+    pros: '跨境段绕开公网国际拥堵，延迟更低、晚高峰抖动与丢包控制更优。',
+    risks: '真实带宽成本高，需警惕“超低价全专线”背后的高倍率扣费或共享超售。',
+  },
+];
+
+const homeFaqs = [
+  {
+    question: '新手第一次购买机场订阅，怎么选最不容易踩坑？',
+    answer: '核心原则是“先定场景、后看参数、首单只买月付”。先估算每月实际流量（轻度浏览 30–60GB，常看 4K 视频建议 150GB 以上），核对是否支持自己设备的客户端（如 Clash Verge Rev、Shadowrocket），优先买单月套餐在晚上 20:00–22:30 实测连续 3–7 天，确认稳定后再考虑续费或搭配备用方案。',
+  },
+  {
+    question: '为什么同一家机场，别人说很快我连上去却很卡？',
+    answer: '跨网体验受本地宽带运营商（电信、联通、移动）、所在省份、客户端协议版本、本地 DNS 污染以及测试时段共同影响。白天单次测速截图参考价值有限，务必在自己常用的宽带与晚高峰时段实测延迟、抖动、丢包与目标业务加载表现。',
+  },
+  {
+    question: 'IEPL/IPLC 专线机场和普通中转机场值得多花钱升级吗？',
+    answer: '如果你经常在晚高峰进行视频会议、远程开发、联机游戏或对断流极度敏感，选择真实多入口冗余的 IEPL/IPLC 专线往往更省心；如果只是白天偶尔查资料或轻度使用，正规的 BGP 中转方案通常已经足够，不必盲目追求最高单价。',
+  },
+  {
+    question: '“终身买断”或超低价三年付机场套餐靠谱吗？',
+    answer: '风险极高。机场的跨境专线、中转服务器带宽和海外落地 IP 均为按月持续支出，不存在零边际成本的“终身服务”。建议永远把预付周期控制在自己能接受的损失范围内（新手月付、长期观察稳定后再考虑季付），并用 7:3 预算分配主用与备用机场。',
+  },
+  {
+    question: '推机场的评分和外链入口是否客观透明？',
+    answer: '本站明确披露商业模式：部分服务商官网链接带有推广返佣参数（统一经 /go/ 跳转并标记 sponsored nofollow），用于覆盖建站与维护成本，不会增加您的支付价格。站内评分代表编辑团队基于收录参数整理的浏览顺序，不构成对您本地网络环境的永久速度承诺，下单前请务必核对官网实时条款。',
+  },
+];
+
+const homeSchemas = [
+  {
+    '@type': 'ItemList',
+    '@id': `${SITE.url}/#ranking`,
+    name: '2026 机场对比与精选品牌档案（前 10）',
+    description: '按线路架构、协议支持、参考起价与购前核验要点整理的主流中文机场档案索引',
+    numberOfItems: topBrands.length,
+    itemListElement: topBrands.map((brand, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
       name: brand.data.name,
       url: `${SITE.url}/brands/${brand.slug}/`,
-      description: brand.data.tagline ?? `${brand.data.name} 评测`,
-      ...(brand.data.rating > 0 ? {
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: brand.data.rating,
-          bestRating: 10,
-          worstRating: 0,
-          ratingCount: 1,
-        },
-      } : {}),
-      ...(brand.data.minPrice !== undefined ? {
-        offers: {
-          '@type': 'Offer',
-          priceCurrency: 'CNY',
-          price: brand.data.minPrice.toFixed(2),
-          availability: 'https://schema.org/InStock',
-        },
-      } : {}),
-    },
-  })),
-};
+    })),
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${SITE.url}/#faq`,
+    mainEntity: homeFaqs.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  },
+];
 ---
 
 <BaseLayout
-  title="2026机场推荐与梯子推荐｜翻墙VPN、便宜机场、专线机场排行"
-  description="【2026年持续更新】推机场专注中文机场推荐、梯子推荐与翻墙VPN深度评测，汇总便宜机场、IEPL/IPLC专线机场排行，以及Clash节点、小火箭Shadowrocket与飞机场节点配置指南，按晚高峰稳定性、价格、速度与流媒体/AI解锁客观对比。"
-  schema={rankingListSchema}
-  keywords={['机场推荐', '梯子推荐', '翻墙VPN', '飞机场节点', 'Clash节点', 'Clash机场', '小火箭节点', '小火箭机场', '小火箭共享账号', '节点排序', '便宜机场', '专线机场', '机场排行', '机场测评', '稳定机场', 'IEPL机场', 'IPLC机场']}
+  title="2026 机场推荐与节点对比指南｜线路参数、客户端配置与购前核验"
+  description="推机场专注中文机场对比、线路参数整理与代理客户端配置指南，系统汇总 27 家服务商的 IEPL/IPLC 专线特性、参考价格、Clash 与 Shadowrocket 配置教程及晚高峰稳定性自查框架，助你按场景与预算理性决策。"
+  schema={homeSchemas}
+  keywords={['机场推荐', '机场对比', 'IEPL专线机场', 'Clash配置教程', 'Shadowrocket小火箭']}
 >
-  <!-- 翻墙工具客户端下载横幅 -->
+  <!-- 常用客户端快捷导航横幅 -->
   <section class="border-b border-stone-300/70 bg-gradient-to-br from-amber-50/80 to-stone-100/60">
-    <div class="container-xl py-6">
+    <div class="container-xl py-5">
       <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div class="flex-1">
-          <h2 class="mb-2 text-xl font-bold text-stone-900">
-            📥 翻墙工具客户端下载
+          <h2 class="mb-1.5 text-lg font-bold text-stone-900">
+            常用代理客户端快速导航
           </h2>
           <p class="text-sm text-stone-700">
-            按 <strong>Android、macOS、Windows、Linux</strong> 选择常用客户端，下载后可续导入机场订阅。
+            按 <strong>Android、macOS、Windows、iOS、Linux</strong> 选择对应客户端，下载后可直接导入机场订阅链接。
           </p>
         </div>
         <div class="flex flex-wrap gap-2">
-          <a href="/tools/#android" class="inline-flex items-center gap-1.5 rounded-lg bg-green-600 px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-green-700">
-            <span>🤖</span>
-            <span>Android</span>
-          </a>
-          <a href="/tools/#macos" class="inline-flex items-center gap-1.5 rounded-lg bg-stone-700 px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-stone-800">
-            <span>🍎</span>
-            <span>macOS</span>
-          </a>
-          <a href="/tools/#windows" class="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-blue-700">
-            <span>🪟</span>
-            <span>Windows</span>
-          </a>
-          <a href="/tools/#linux" class="inline-flex items-center gap-1.5 rounded-lg bg-orange-600 px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-orange-700">
-            <span>🐧</span>
-            <span>Linux</span>
-          </a>
+          <a href="/tools/#android" class="inline-flex items-center gap-1.5 rounded-lg bg-green-600 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-green-700">Android</a>
+          <a href="/tools/#macos" class="inline-flex items-center gap-1.5 rounded-lg bg-stone-700 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-stone-800">macOS</a>
+          <a href="/tools/#windows" class="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-blue-700">Windows</a>
+          <a href="/tools/#ios" class="inline-flex items-center gap-1.5 rounded-lg bg-sky-600 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-sky-700">iOS</a>
+          <a href="/tools/#linux" class="inline-flex items-center gap-1.5 rounded-lg bg-orange-600 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-orange-700">Linux</a>
         </div>
       </div>
     </div>
@@ -100,25 +168,67 @@ const rankingListSchema = {
 
   <Hero />
 
-  <!-- 机场排行榜概览 -->
-  <section class="border-y border-stone-300/70 bg-white">
+  <!-- 30 秒按场景选方案决策表 -->
+  <section class="border-b border-stone-300/70 bg-[#fbf8f0]/80" aria-labelledby="scenario-decision-heading">
+    <div class="container-xl py-12 lg:py-16">
+      <SectionTitle
+        id="scenario-decision-heading"
+        title="30 秒按使用场景缩小候选范围"
+        subtitle="没有适合所有人的唯一榜单。先明确核心用途与预算区间，再对照参数筛选可避免为冗余带宽买单。"
+        tag="场景决策"
+      />
+      <div class="overflow-x-auto border border-stone-300/80 bg-white">
+        <table class="w-full min-w-[780px] border-collapse text-sm">
+          <thead>
+            <tr class="bg-ink text-left text-xs tracking-wide text-[#fbf8f0]">
+              <th class="px-4 py-3.5 font-semibold">主要使用场景</th>
+              <th class="px-4 py-3.5 font-semibold">建议线路架构</th>
+              <th class="px-4 py-3.5 font-semibold">合理预算参考</th>
+              <th class="px-4 py-3.5 font-semibold">购买前必核要点</th>
+              <th class="px-4 py-3.5 font-semibold">对应深度指南</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-stone-200">
+            {scenarioMatrix.map((row) => (
+              <tr class="transition-colors hover:bg-brand-50/40">
+                <td class="px-4 py-4 font-bold text-stone-900">{row.scenario}</td>
+                <td class="px-4 py-4 text-stone-700">{row.route}</td>
+                <td class="whitespace-nowrap px-4 py-4 font-medium text-brand-800">{row.budget}</td>
+                <td class="px-4 py-4 leading-relaxed text-stone-600">{row.checks}</td>
+                <td class="whitespace-nowrap px-4 py-4">
+                  <a href={row.guideHref} class="font-semibold text-brand-700 hover:text-brand-900 hover:underline">
+                    {row.guideLabel} →
+                  </a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 精选主流机场对比列表（前 10 代表档案） -->
+  <section class="border-b border-stone-300/70 bg-white" aria-labelledby="home-ranking-heading">
     <div class="container-xl py-12 lg:py-16">
       <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <div class="mb-2 inline-flex items-center gap-2 rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-amber-800">
-            <span>📊</span>
-            <span>RANKING OVERVIEW</span>
+            <span>BRAND PROFILES</span>
           </div>
-          <h2 class="text-3xl font-bold text-stone-900 lg:text-4xl">机场排行列表</h2>
-          <p class="mt-2 text-stone-600">
-            默认每页 20 条。点击首页可以进入机场主页，点击评测即可进入详细的测速对比评测。
+          <h2 id="home-ranking-heading" class="text-3xl font-bold text-stone-900 lg:text-4xl">重点收录机场档案（精选前 {topBrands.length} 家）</h2>
+          <p class="mt-2 max-w-3xl text-stone-600">
+            首页精选展示 {topBrands.length} 家代表服务商（全站共收录 {allBrands.length} 家），覆盖 IEPL/IPLC 专线、BGP 中转与入门高性价比梯队。点击品牌档案查看完整优缺点与购前核验清单。
           </p>
         </div>
-        <a href="/reviews/" class="btn-secondary text-sm">查看完整排行 →</a>
+        <a href="/compare/" class="btn-secondary text-sm">27 家全量参数对比表 →</a>
       </div>
 
-      <div class="mb-6 rounded-lg bg-stone-50 p-4 text-sm text-stone-700">
-        <p class="font-medium">当前结果范围：第 <strong>1</strong> 页，共 <strong>4</strong> 页</p>
+      <div class="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-stone-200 bg-stone-50 p-4 text-sm text-stone-700">
+        <p class="font-medium">
+          透明说明：站内排序综合参考线路架构、协议完整性与价格门槛，部分外链含推广参数；所有套餐、倍率与解锁能力请以官网实时条款与首月实测为准。
+        </p>
+        <a href="/about/#criteria" class="whitespace-nowrap text-xs font-semibold text-brand-700 hover:underline">查看 6 维核验标准 →</a>
       </div>
 
       <div class="space-y-4">
@@ -132,35 +242,65 @@ const rankingListSchema = {
             minPrice={brand.data.minPrice}
             tags={brand.data.tags}
             nodeTypes={brand.data.nodeTypes}
+            protocols={brand.data.protocols}
             streamingSupport={brand.data.streamingSupport}
             referralId={brand.data.referralId}
             featured={brand.data.featured}
-            establishedDate="2025-09-29"
-            expiryDate="2026-03-21"
-            monthlyPrice={brand.data.minPrice ? `¥${brand.data.minPrice}/月` : '暂不支持'}
-            publicScore={brand.data.rating}
-            comparison={{
-              value: index < 3 ? '+0.41' : index > 15 ? '-0.12' : '0.00',
-              trend: index < 3 ? 'up' : index > 15 ? 'down' : 'neutral'
-            }}
+            updatedDate={brand.data.updatedDate}
           />
         ))}
       </div>
 
-      <div class="mt-8 text-center">
-        <a href="/reviews/" class="btn-primary">
-          查看全部机场排行 →
+      <div class="mt-8 flex flex-wrap justify-center gap-4">
+        <a href="/brands/" class="btn-primary">
+          浏览全部 {allBrands.length} 家品牌档案 →
+        </a>
+        <a href="/compare/" class="btn-secondary">
+          进入横向参数对比矩阵 →
         </a>
       </div>
     </div>
   </section>
 
+  <!-- 线路原理一眼看懂 -->
+  <section class="border-b border-stone-300/70 bg-[#efebe1]/45" aria-labelledby="route-architecture-heading">
+    <div class="container-xl py-12 lg:py-16">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <SectionTitle
+          id="route-architecture-heading"
+          title="直连、BGP 中转与 IEPL/IPLC 专线有什么区别？"
+          subtitle="读懂底层传输路径，就能一眼识破大多数营销宣传里的“伪专线”与低价超售陷阱。"
+          tag="技术科普"
+        />
+        <a href="/blog/iepl-iplc-guide/" class="btn-secondary mb-9 hidden text-sm sm:inline-flex">阅读完整线路科普 →</a>
+      </div>
+      <div class="grid gap-5 lg:grid-cols-3">
+        {routeComparison.map((item) => (
+          <article class="card flex flex-col p-6">
+            <div class="mb-3 flex items-center justify-between">
+              <h3 class="text-xl font-bold text-ink">{item.type}</h3>
+              <span class="badge badge-amber">{item.cost}</span>
+            </div>
+            <p class="mb-4 rounded border border-stone-200/80 bg-stone-50 px-3 py-2 font-mono text-xs text-stone-700">
+              {item.path}
+            </p>
+            <div class="space-y-2.5 text-sm leading-relaxed text-stone-600">
+              <p><strong class="text-emerald-800">核心优势：</strong>{item.pros}</p>
+              <p><strong class="text-amber-800">主要风险：</strong>{item.risks}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 栏目直达入口 -->
   <section class="container-xl py-12 lg:py-16" aria-labelledby="home-sections">
     <SectionTitle
       id="home-sections"
-      title="按目的进入独立栏目"
-      subtitle="首页不再承载所有长文和专题，只保留站点地图式入口。"
-      tag="栏目"
+      title="按使用目标进入系统栏目"
+      subtitle="将榜单对比、客户端教程、预算风控与知识专题清晰分层，方便按需深读。"
+      tag="栏目导航"
     />
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
       {homeSections.map((item) => (
@@ -169,12 +309,13 @@ const rankingListSchema = {
     </div>
   </section>
 
+  <!-- 最新深度指南 -->
   {latestPosts.length > 0 && (
     <section class="border-t border-stone-300/70 bg-[#efebe1]/38">
       <div class="container-xl py-12 lg:py-16" aria-labelledby="home-latest-posts">
         <div class="flex items-end justify-between gap-6">
-          <SectionTitle id="home-latest-posts" title="最近更新" subtitle="保留三篇最新内容作为更新窗口，全部文章在博客索引中查看。" tag="文章" />
-          <a href="/blog/" class="btn-secondary mb-9 hidden text-sm sm:inline-flex">查看全部文章 →</a>
+          <SectionTitle id="home-latest-posts" title="近期更新的核心指南与实操教程" subtitle="涵盖选型决策、晚高峰测速、Clash/小火箭客户端排错与 AI 节点核验。" tag="文章" />
+          <a href="/blog/" class="btn-secondary mb-9 hidden text-sm sm:inline-flex">查看全部 {allPosts.length} 篇文章 →</a>
         </div>
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {latestPosts.map((post) => (
@@ -193,4 +334,17 @@ const rankingListSchema = {
       </div>
     </section>
   )}
+
+  <!-- 首页高频 FAQ（带合规 FAQPage Schema） -->
+  <section class="border-t border-stone-300/70 bg-white" aria-labelledby="home-faq-heading">
+    <div class="container-xl max-w-4xl py-12 lg:py-16">
+      <SectionTitle
+        id="home-faq-heading"
+        title="选购与使用高频问答"
+        subtitle="针对新手最容易困惑的月付风控、线路差异与透明披露问题给出直接解答。"
+        tag="FAQ"
+      />
+      <FAQ items={homeFaqs} schema={false} />
+    </div>
+  </section>
 </BaseLayout>
