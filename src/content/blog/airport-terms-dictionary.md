@@ -1,6 +1,6 @@
 ---
 title: 机场术语词典：节点、订阅、专线与客户端完整解释
-description: 面向新手解释机场、节点、订阅地址、客户端、协议、倍率、直连、中转、IPLC、IEPL 等常见术语及其关系。
+description: "面向零基础用户的中文机场术语速查词典，按服务层、配置层、客户端层与网络线路层系统解释节点、订阅地址、倍率、SS/Trojan/VLESS 协议、直连、BGP 中转、IPLC/IEPL 专线及 TUN 模式等核心概念与关联。"
 pubDate: 2026-10-03
 updatedDate: 2026-11-17
 category: topics

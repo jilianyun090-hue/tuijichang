@@ -1,6 +1,6 @@
 ---
 title: 直连、中转、BGP、IPLC 与 IEPL 线路质量判断
-description: 从入口、跨境路径、落地、晚高峰、冗余和线路标签解释直连、中转、BGP、IPLC、IEPL 的区别与判断方法。
+description: "把一条代理连接拆解为国内入口、跨境传输与海外落地三段，系统解释公网直连、国内中转、BGP 线路与 IPLC/IEPL 专线的技术差异、晚高峰抗拥堵表现及入口冗余机制，教你用多时段实测而非宣传标签判断线路优劣。"
 pubDate: 2026-10-03
 updatedDate: 2026-11-17
 category: topics

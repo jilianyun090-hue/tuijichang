@@ -1,6 +1,6 @@
 ---
 title: "小火箭节点订阅怎么导入？Shadowrocket 更新教程"
-description: "面向 iPhone 与 iPad 的小火箭机场使用指南，讲解订阅导入、节点选择、更新、安全设置和常见故障排查。"
+description: "新手刚在 iPhone 上装好 Shadowrocket 不知道怎么添加机场节点？本文先澄清客户端与机场订阅的关系，演示导入前必做的三项检查、一键导入与扫码导入步骤、订阅自动更新设置，以及理解“节点”与“配置”的关键区别。"
 pubDate: 2026-10-03
 updatedDate: 2026-11-17
 category: "tutorial"

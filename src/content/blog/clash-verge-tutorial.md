@@ -1,6 +1,6 @@
 ---
 title: Clash怎么用？2026年Clash Verge配置机场完整教程
-description: Clash Verge如何配置机场？2026年Clash Verge Rev安装、导入订阅、规则分流、TUN模式全套教程，附iOS Shadowrocket和安卓Clash Meta配置说明。
+description: "2026 年 Clash Verge Rev 全平台安装与机场配置保姆级教程：涵盖客户端下载安装、导入机场订阅、规则模式与全局模式区别、TUN 虚拟网卡开启条件及定时更新设置，同时附带 iOS 与 Android 端适配要点。"
 pubDate: 2026-08-02
 updatedDate: 2026-11-17
 category: tutorial

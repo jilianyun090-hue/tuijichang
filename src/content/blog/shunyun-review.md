@@ -1,6 +1,6 @@
 ---
 title: ANYCAST 与 IEPL 有什么区别？以瞬云机场节点为例
-description: 用瞬云机场的接入方式解释ANYCAST与IEPL的区别，分析入口路由、跨境线路、落地节点和测试方法，帮助用户判断哪种机场节点更适合自己。
+description: "以瞬云机场常见的接入架构为例，深入科普 ANYCAST 入口路由与 IEPL 跨境专线之间的本质技术区别：拆解接入入口、跨境传输与海外落地三个环节各自承担的作用，帮你准确判断不同网络架构对日常延迟与晚高峰稳定性的影响。"
 pubDate: 2026-08-05
 updatedDate: 2026-11-17
 category: airport

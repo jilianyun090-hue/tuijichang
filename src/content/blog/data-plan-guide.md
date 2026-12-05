@@ -1,6 +1,6 @@
 ---
 title: 机场100G够用吗？2026年流量套餐选购指南
-description: 机场100G够用吗？本文提供详细的流量消耗计算器，涵盖YouTube、Netflix、ChatGPT、TikTok各场景用量，帮你精准选择合适的机场套餐，避免购买过多或不够用。
+description: "每月 100GB 机场流量到底够不够用？本文汇总网页浏览、YouTube 1080P/4K、Netflix、TikTok、云端会议及 ChatGPT 等高频场景的真实流量消耗估算，并提供快速自测公式与倍率换算方法，帮你按需买套餐。"
 pubDate: 2026-08-01
 updatedDate: 2026-11-17
 category: beginner

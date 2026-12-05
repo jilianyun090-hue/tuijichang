@@ -1,6 +1,6 @@
 ---
 title: "Clash 节点订阅怎么导入？Clash 机场配置完整教程"
-description: "详解 Clash 机场订阅导入、节点选择、系统代理、规则模式、配置更新及常见错误排查，适合 Windows 与 Mac 新手。"
+description: "面向 Windows 与 macOS 新手的 Clash 订阅导入完整教程：先理清 Clash 客户端、订阅链接与机场节点的对应关系，再分步演示导入配置、切换规则/全局/直连模式、开启系统代理、定时更新订阅及处理常见导入失败错误。"
 pubDate: 2026-10-03
 updatedDate: 2026-11-17
 category: "tutorial"

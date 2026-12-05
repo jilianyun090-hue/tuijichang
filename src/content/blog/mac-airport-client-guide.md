@@ -1,6 +1,6 @@
 ---
 title: "Mac 机场客户端怎么选？Clash 节点订阅与配置指南"
-description: "介绍 macOS 机场客户端选择、Clash 订阅导入、系统代理、TUN 权限、休眠断线和多网络环境排查。"
+description: "macOS 用户的机场客户端选型与配置实用指南：对比主流 Mac 代理客户端的内核兼容性与权限要求，演示 Clash 节点订阅导入、系统代理与 TUN 虚拟网卡模式选择，并解决 Mac 合盖休眠断线及切换 Wi-Fi 后无法联网问题。"
 pubDate: 2026-10-03
 updatedDate: 2026-11-17
 category: "tools"

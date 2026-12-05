@@ -1,6 +1,6 @@
 ---
 title: "OpenAI Access Denied 怎么办？节点地区与网络排查指南"
-description: "系统排查 OpenAI Access Denied、地区不可用与网络拒绝访问问题，区分账号、浏览器、DNS、机场节点和平台状态。"
+description: "打开 ChatGPT 网页或调用 OpenAI 接口遭遇 Access Denied、地区不可用或 403 拒绝访问怎么办？本文按记录报错特征、核对支持地区、清理浏览器指纹与 Cookie、验证代理分流路径和更换出口节点逐步排障。"
 pubDate: 2026-10-03
 updatedDate: 2026-11-17
 category: "ai"

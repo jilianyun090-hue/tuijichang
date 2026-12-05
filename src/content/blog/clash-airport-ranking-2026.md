@@ -1,6 +1,6 @@
 ---
 title: 2026 Clash 机场推荐与节点兼容性排行
-description: 以订阅格式、Clash Meta 内核、规则分流、节点协议和更新可靠性为核心，建立可复现的 Clash 机场筛选方法。
+description: "针对 Clash Verge Rev 与 Mihomo 生态建立可复现的机场筛选框架：围绕原生 Clash YAML 订阅兼容、最新协议支持、规则分流质量、自动更新可靠性与 URL-Test/Fallback 节点组体验进行横向评估。"
 pubDate: 2026-10-03
 updatedDate: 2026-11-17
 category: airport

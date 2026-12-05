@@ -1,6 +1,6 @@
 ---
 title: "ChatGPT 登录循环、验证码反复与会话异常排查"
-description: "逐步排查 ChatGPT 登录后跳回、验证码反复、会话过期和白屏问题，覆盖浏览器 Cookie、时间、DNS 与机场节点。"
+description: "使用 ChatGPT 时遇到登录后反复跳回首页、人机验证无限循环、会话频繁过期或页面白屏怎么办？按停手降温、核对官方状态、校准系统时间与浏览器 Cookie、检查 DNS 泄漏与切换纯净出口节点的顺序提供逐层排障步骤。"
 pubDate: 2026-10-03
 updatedDate: 2026-11-17
 category: "ai"

@@ -1,6 +1,6 @@
 ---
 title: "原生 IP、家宽 IP、住宅 IP 机场怎么选？"
-description: "解释原生 IP、家宽 IP、住宅 IP 与数据中心 IP 的区别，帮助流媒体、AI 和跨境用户判断机场出口质量与风险。"
+description: "分不清原生 IP、家宽 IP、住宅 IP 和普通机房数据中心 IP 有何区别？本文清晰界定四个概念的真实网络属性，强调 IP 出口画像与跨境线路速度属于两个独立维度，并给出流媒体、AI 与跨境业务核验节点宣传真伪的实用方法。"
 pubDate: 2026-10-03
 updatedDate: 2026-11-17
 category: "streaming"

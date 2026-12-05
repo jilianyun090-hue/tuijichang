@@ -1,6 +1,6 @@
 ---
 title: "IEPL/IPLC 专线是什么？机场线路类型完整科普"
-description: "解释 IEPL、IPLC、BGP 中转与直连机场的路径和成本差异，提供条件化测试方法，避免把线路标签当作稳定保证。"
+description: "一篇看懂机场线路底层网络科普：追踪数据包从本地设备经入口、跨境段到海外目标服务器的完整路径，对比直连、BGP 中转、IPLC 与 IEPL 专线的技术原理、成本构成及适用人群，并附条件化实测方法避免盲目迷信线路名词。"
 pubDate: 2026-08-07
 updatedDate: 2026-11-17
 category: "beginner"

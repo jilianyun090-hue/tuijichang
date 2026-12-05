@@ -1,6 +1,6 @@
 ---
 title: "小火箭节点购买指南与配置教程：从选择到优化"
-description: "2026小火箭节点购买与 Shadowrocket 配置完整指南：详解 iOS 小火箭机场套餐怎么选、IEPL专线与中转线路对比、订阅链接导入、延迟测速与自动选择节点优化，以及常见断连与无法更新订阅问题排查步骤。"
+description: "2026 年 iOS 小火箭节点购买与 Shadowrocket 配置全攻略：拆解购买前在月流量、线路架构与设备数上的三个核心决策，完整演示订阅链接导入、规则分流、延迟测速与自动选优设置，并附带常见断连与订阅更新排障指南。"
 pubDate: 2026-11-29
 updatedDate: 2026-12-03
 category: "airport"
@@ -244,7 +244,7 @@ Shadowrocket 支持自定义规则，可以：
 | 易用性 | 高 | 中等 | 高 |
 | 推荐人群 | iPhone/iPad 用户 | Android 用户 | 专业用户 |
 
-如果你使用 Android 设备，可参考 [Clash for Android 完整指南](/blog/clash-tutorial-beginners/#android-平台：clash-for-android-教程)。
+如果你使用 Android 设备，可参考 [Android 机场客户端选型与配置指南](/blog/android-airport-client-guide/) 或 [Clash 全平台完整教程](/blog/clash-tutorial-beginners/)。
 
 ## 小火箭节点购买的最终清单
 

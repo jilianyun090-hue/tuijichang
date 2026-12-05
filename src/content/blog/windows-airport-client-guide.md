@@ -1,6 +1,6 @@
 ---
 title: "Windows 机场客户端与 Clash 节点配置完整指南"
-description: "从客户端选择到 Clash 节点导入，讲解 Windows 系统代理、TUN、端口冲突、断网恢复与机场订阅排查。"
+description: "面向 Windows 电脑用户的代理客户端选型与 Clash 节点配置全指南：教你安装前建立干净的网络基线、导入 Clash 机场订阅、理解系统代理与 TUN 虚拟网卡模式的适用边界，并彻底解决端口冲突、代理残留与断网恢复问题。"
 pubDate: 2026-10-03
 updatedDate: 2026-11-17
 category: "tools"

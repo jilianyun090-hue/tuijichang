@@ -1,6 +1,6 @@
 ---
 title: "Clash 配置错误怎么办？订阅导入失败与 YAML 排查"
-description: "排查 Clash 订阅导入失败、配置解析错误、代理组为空、规则引用异常和更新后无法启动等问题。"
+description: "Clash 导入机场订阅报错、YAML 语法解析失败、代理组空白或更新配置后无法启动代理怎么办？按订阅下载层与语法解析层拆分定位，手把手排查服务端返回验证拦截页、客户端内核版本过旧与规则集引用异常等常见问题。"
 pubDate: 2026-10-03
 updatedDate: 2026-11-17
 category: "troubleshoot"

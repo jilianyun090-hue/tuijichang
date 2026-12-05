@@ -1,6 +1,6 @@
 ---
 title: 机场节点命名怎么看：地区、倍率、协议与线路标识
-description: 逐项解释机场节点名称中的香港、日本、倍率、IPLC、IEPL、BGP、原生、住宅、SS、VLESS、Trojan 等标识。
+description: "逐项拆解机场节点列表中常见的地区代码、国旗图标、倍率数字以及 IPLC、IEPL、BGP、原生、住宅、Shadowsocks、VLESS、Trojan 等命名标签含义，同时提醒你为何不能仅凭名称轻信线路质量，附实测核对要点。"
 pubDate: 2026-10-03
 updatedDate: 2026-11-17
 category: topics

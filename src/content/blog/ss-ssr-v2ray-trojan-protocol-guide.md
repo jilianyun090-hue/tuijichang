@@ -1,6 +1,6 @@
 ---
 title: SS、SSR、V2Ray 与 Trojan 协议区别与选择
-description: 解释 Shadowsocks、SSR、V2Ray、VMess、VLESS、Trojan 的定位、兼容、配置、安全边界与机场订阅选择方法。
+description: "Shadowsocks、SSR、VMess、VLESS 与 Trojan 协议到底有什么区别，哪个速度更快更稳？本文打破“协议直接决定网速”的常见误区，从设计定位、客户端兼容性、抗干扰特征与生态维护现状梳理协议演进，帮你看懂机场参数。"
 pubDate: 2026-10-03
 updatedDate: 2026-11-17
 category: topics

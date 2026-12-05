@@ -1,6 +1,6 @@
 ---
 title: "AI 工具需要怎样的 IP？纯净度、地区与稳定性指南"
-description: "解释 ChatGPT、Claude、Gemini 使用中的 IP 地区、ASN、共享、原生与住宅属性，建立可验证的 AI 节点评估方法。"
+description: "深入解析 ChatGPT、Claude 与 Gemini 场景下常被提及的 IP 纯净度概念，区分数据中心 IP、原生 IP、住宅与家宽 IP 的真实属性及共享程度对风控的影响，提供可复现的地区、ASN 与出口信誉核验流程。"
 pubDate: 2026-10-03
 updatedDate: 2026-11-17
 category: "ai"

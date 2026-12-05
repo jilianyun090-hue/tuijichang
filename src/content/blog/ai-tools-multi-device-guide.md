@@ -1,6 +1,6 @@
 ---
 title: "多设备使用 AI 工具：机场节点与客户端配置指南"
-description: "介绍电脑、手机、平板多设备使用 ChatGPT、Claude、Gemini 时的机场订阅、地区、规则、设备限制与账号安全。"
+description: "面向同时在 Windows、macOS、iPhone 与 iPad 上使用 ChatGPT、Claude 和 Gemini 的多端用户，详解如何统一常用出口地区、同步客户端分流规则、核对机场同时在线设备限制并防范多端异地登录风控。"
 pubDate: 2026-10-03
 updatedDate: 2026-11-17
 category: "ai"

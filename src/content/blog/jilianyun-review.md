@@ -1,6 +1,6 @@
 ---
 title: 极连云评测：IEPL专线8元/月，2026最强性价比机场验证
-description: 极连云深度评测2026，验证8元/月IEPL专线是否货真价实，含30天晚高峰速度测试、Netflix原生解锁、ChatGPT零风控验证，新手选机场必读。
+description: "针对极连云机场的 8 元档入门套餐、IEPL 专线架构定位、全节点 1 倍率计费规则与多设备兼容性进行深度梳理，汇总晚高峰稳定性关注点、Netflix 与 ChatGPT 实测核验方法，并附新手先用月付小套餐验证的实用建议。"
 pubDate: 2026-08-15
 updatedDate: 2026-11-17
 category: airport

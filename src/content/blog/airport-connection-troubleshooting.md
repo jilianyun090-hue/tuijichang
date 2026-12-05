@@ -1,6 +1,6 @@
 ---
 title: "机场连接后部分应用无法联网？系统代理与 TUN 排查"
-description: "浏览器能打开但 Discord、Steam、Telegram 或其他应用无法联网？从系统代理、TUN、规则、DNS 和 UDP 逐层排查。"
+description: "浏览器可以正常访问海外网站，但 Discord、Steam、Telegram 或命令行终端却无法联网？本文从系统代理机制、TUN 虚拟网卡模式、分流规则命中、本地 DNS 劫持与 UDP 转发五个层面提供逐项排查与修复方案。"
 pubDate: 2026-09-26
 updatedDate: 2026-11-17
 category: "troubleshoot"

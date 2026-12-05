@@ -1,6 +1,6 @@
 ---
 title: "Gemini 机场节点与地区一致性：连接和账号排查指南"
-description: "介绍 Gemini 机场节点选择、Google 账号地区一致、DNS 与客户端规则检查，帮助区分平台、账号和网络问题。"
+description: "访问 Google Gemini 提示所在地区不支持或账号权限异常怎么排查？本文从个人与组织账号差异、节点真实落地国家核验、Google 账号地区一致性、本地 DNS 泄漏检查与 Clash 定向分流配置给出完整的排查与解决路径。"
 pubDate: 2026-10-03
 updatedDate: 2026-11-17
 category: "ai"

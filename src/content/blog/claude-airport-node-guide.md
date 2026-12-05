@@ -1,6 +1,6 @@
 ---
 title: "Claude 机场节点怎么选？连接、地区与会话检查指南"
-description: "面向 Claude 用户的机场节点选择与故障检查方法，覆盖支持地区、出口稳定、DNS、浏览器会话和隐私边界。"
+description: "Claude 对出口地区与账号环境一致性要求更为严格。本文总结选择 Claude 专用机场节点的五个核心维度，客观分析原生 IP 与住宅 IP 的实际必要性，并给出 Clash 固定地区分流规则、浏览器会话清理与防封检查清单。"
 pubDate: 2026-10-03
 updatedDate: 2026-11-17
 category: "ai"

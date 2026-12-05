@@ -1,6 +1,6 @@
 ---
 title: 2026 小火箭机场推荐与 Shadowrocket 节点选择
-description: 面向 iPhone 与 iPad 用户，讲清小火箭机场订阅兼容、节点选择、分流、延迟测试、设备限制与常见故障。
+description: "专为 iPhone 与 iPad 用户整理的 Shadowrocket（小火箭）机场筛选与测试指南：从订阅格式原生兼容、主流协议支持、分流规则配置、延迟测试准确性与多设备限制五个维度建立评估标准，附带 iOS 端基础验收流程。"
 pubDate: 2026-10-03
 updatedDate: 2026-11-17
 category: airport

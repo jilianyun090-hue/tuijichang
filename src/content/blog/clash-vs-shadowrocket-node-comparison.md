@@ -1,6 +1,6 @@
 ---
 title: "Clash 节点与小火箭节点详细对比：选择指南"
-description: "深度对比 Clash 和 Shadowrocket 的节点支持、协议兼容性、易用性、成本和使用场景，帮助你选择最适合的客户端和节点方案。"
+description: "深度对比 Clash 与 Shadowrocket（小火箭）在支持平台、节点协议兼容、分流规则灵活度、购买成本及日常维护难度上的核心差异，帮你根据 Windows/Mac/iOS/Android 设备组合选择最合适的客户端生态。"
 pubDate: 2026-11-29
 updatedDate: 2026-11-29
 category: "airport"
