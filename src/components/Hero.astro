@@ -24,11 +24,11 @@ import { heroHighlights } from '../data/homepage';
         </h1>
 
         <p class="mt-7 max-w-2xl border-l border-brand-500/60 pl-5 text-base leading-[1.9] text-stone-600 sm:text-lg">
-          独立整理 30+ 服务商的线路、价格、稳定性与解锁表现。首页只提供清晰入口，完整内容分别进入评测、使用、选购、专题与 AI 工具栏目。
+          系统整理 27 家常见服务商的线路架构、起价、协议支持与解锁特性，配套 Clash、Shadowrocket 配置教程和购前复测清单，帮你避开宣传陷阱。
         </p>
 
         <div class="mt-9 flex flex-wrap gap-x-7 gap-y-3 border-t border-stone-300/70 pt-5 text-xs text-stone-500">
-          {['不接受厂商付费赞助', '晚高峰真实环境实测', '外链中转加密保护'].map((item) => (
+          {['透明披露推广链接', '可复现购前核验框架', '全平台客户端配置指南'].map((item) => (
             <span class="flex items-center gap-2">
               <span class="h-1.5 w-1.5 rounded-full bg-brand-600"></span>
               {item}
@@ -50,16 +50,16 @@ import { heroHighlights } from '../data/homepage';
 
           <div class="divide-y divide-stone-200/80">
             {heroHighlights.map((item, index) => (
-              <div class="group grid grid-cols-[38px_1fr_auto] items-center gap-3 py-4">
+              <a href={item.href} class="group grid grid-cols-[38px_1fr_auto] items-center gap-3 py-4">
                 <span class="font-serif text-xs text-brand-500">0{index + 1}</span>
-                <p class="text-sm font-semibold text-stone-700 transition-colors group-hover:text-brand-800">{item.text}</p>
+                <span class="text-sm font-semibold text-stone-700 transition-colors group-hover:text-brand-800">{item.text}</span>
                 <span class="text-brand-500 transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
-              </div>
+              </a>
             ))}
           </div>
 
           <p class="border-t border-stone-300/70 pt-4 text-xs leading-relaxed text-stone-500">
-            从栏目页进入，再按分类或文章继续阅读。
+            点击任意入口直达对应栏目，按需求继续筛选或阅读。
           </p>
         </div>
       </nav>

@@ -55,14 +55,24 @@ function getIndexablePages(dir) {
       const url = new URL(canonical);
       if (url.origin !== siteOrigin || url.search || url.hash) continue;
 
+      const titleTag = html.match(/<title>([\s\S]*?)<\/title>/i);
+      const rawTitle = titleTag ? titleTag[1].trim() : '';
+      const descTag = readTag(html, /<meta\b[^>]*\bname=["']description["'][^>]*>/i);
+      const description = readAttribute(descTag, 'content');
       const modifiedTag = readTag(html, /<meta\b[^>]*\bproperty=["']article:modified_time["'][^>]*>/i);
       const publishedTag = readTag(html, /<meta\b[^>]*\bproperty=["']article:published_time["'][^>]*>/i);
       const dateValue = readAttribute(modifiedTag || publishedTag, 'content');
+      const pubDateValue = readAttribute(publishedTag, 'content');
       const date = dateValue ? new Date(dateValue) : null;
+      const pubDate = pubDateValue ? new Date(pubDateValue) : null;
 
       pages.push({
         loc: url.href,
+        pathname: url.pathname,
+        title: rawTitle,
+        description,
         lastmod: date && !Number.isNaN(date.valueOf()) ? date.toISOString() : undefined,
+        pubDate: pubDate && !Number.isNaN(pubDate.valueOf()) ? pubDate : undefined,
       });
     } catch {
       console.warn(`[Sitemap] Skipping invalid canonical URL in ${fullPath}`);
@@ -101,6 +111,42 @@ function generateSitemap() {
   if (fs.existsSync(rootSitemap)) fs.unlinkSync(rootSitemap);
 
   console.log(`✅ [Sitemap] Successfully generated public/sitemap.xml with ${sortedPages.length} indexable URLs!`);
+
+  // Generate standard RSS 2.0 feed for latest blog articles
+  const blogPages = sortedPages
+    .filter((page) => page.pathname?.startsWith('/blog/') && page.pathname !== '/blog/' && page.pubDate)
+    .sort((a, b) => b.pubDate.valueOf() - a.pubDate.valueOf())
+    .slice(0, 30);
+
+  let rss = `<?xml version="1.0" encoding="UTF-8"?>\n`;
+  rss += `<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n`;
+  rss += `  <channel>\n`;
+  rss += `    <title>推机场 - 机场对比、客户端配置与购前核验指南</title>\n`;
+  rss += `    <link>${escapeXml(siteOrigin + '/')}</link>\n`;
+  rss += `    <description>推机场最新机场线路分析、Clash 与 Shadowrocket 配置教程及购前避坑指南。</description>\n`;
+  rss += `    <language>zh-CN</language>\n`;
+  rss += `    <atom:link href="${escapeXml(siteOrigin + '/rss.xml')}" rel="self" type="application/rss+xml" />\n`;
+
+  for (const post of blogPages) {
+    rss += `    <item>\n`;
+    rss += `      <title>${escapeXml(post.title.replace(/\s*\|\s*推机场$/, ''))}</title>\n`;
+    rss += `      <link>${escapeXml(post.loc)}</link>\n`;
+    rss += `      <guid isPermaLink="true">${escapeXml(post.loc)}</guid>\n`;
+    rss += `      <pubDate>${post.pubDate.toUTCString()}</pubDate>\n`;
+    if (post.description) {
+      rss += `      <description>${escapeXml(post.description)}</description>\n`;
+    }
+    rss += `    </item>\n`;
+  }
+
+  rss += `  </channel>\n`;
+  rss += `</rss>\n`;
+
+  const publicRss = path.join(process.cwd(), 'public', 'rss.xml');
+  const distRss = path.join(distDir, 'rss.xml');
+  fs.writeFileSync(publicRss, rss, 'utf8');
+  if (fs.existsSync(distDir)) fs.writeFileSync(distRss, rss, 'utf8');
+  console.log(`📡 [RSS] Successfully generated rss.xml with ${blogPages.length} latest articles!`);
 }
 
 generateSitemap();

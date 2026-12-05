@@ -6,8 +6,8 @@ const BASE_URL = `https://${HOST}`;
 const KEY = '05709fa9015c42abb8ed05abca174cdd';
 const KEY_LOCATION = `${BASE_URL}/${KEY}.txt`;
 const INDEXNOW_ENDPOINT = 'api.indexnow.org';
-const MAX_URLS_PER_RUN = 20;
-const REQUEST_DELAY_MS = 600;
+const MAX_URLS_PER_RUN = 10;
+const REQUEST_DELAY_MS = 800;
 
 const args = process.argv.slice(2);
 const dryRun = args.includes('--dry-run');

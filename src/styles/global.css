@@ -247,24 +247,23 @@
 .ink-cloud {
   position: absolute;
   display: block;
-  width: 48vw;
-  height: 48vw;
-  min-width: 420px;
-  min-height: 420px;
+  width: 44vw;
+  height: 44vw;
+  min-width: 360px;
+  min-height: 360px;
   border-radius: 50%;
-  opacity: 0.13;
-  filter: blur(65px);
-  mix-blend-mode: multiply;
+  opacity: 0.11;
+  filter: blur(42px);
   background:
-    radial-gradient(ellipse at 35% 42%, rgba(42, 50, 45, 0.75), transparent 28%),
-    radial-gradient(ellipse at 58% 50%, rgba(91, 116, 101, 0.72), transparent 35%),
-    radial-gradient(ellipse at 48% 68%, rgba(46, 54, 49, 0.4), transparent 30%);
-  animation: inkDrift 28s ease-in-out infinite alternate;
+    radial-gradient(ellipse at 35% 42%, rgba(42, 50, 45, 0.68), transparent 32%),
+    radial-gradient(ellipse at 58% 50%, rgba(91, 116, 101, 0.65), transparent 38%),
+    radial-gradient(ellipse at 48% 68%, rgba(46, 54, 49, 0.35), transparent 34%);
+  contain: strict;
 }
 
 .ink-cloud-one { left: -22vw; top: 8vh; }
-.ink-cloud-two { right: -24vw; top: 32vh; animation-duration: 36s; animation-direction: alternate-reverse; }
-.ink-cloud-three { left: 28vw; bottom: -34vw; opacity: 0.07; animation-duration: 42s; }
+.ink-cloud-two { right: -24vw; top: 32vh; }
+.ink-cloud-three { left: 28vw; bottom: -34vw; opacity: 0.06; }
 
 .ink-ripple-static {
   position: absolute;
@@ -272,7 +271,6 @@
   height: 90px;
   border: 1px solid rgba(82, 107, 93, 0.1);
   border-radius: 50%;
-  animation: rippleBreathe 9s ease-in-out infinite;
 }
 
 .ink-ripple-static-one { right: 8vw; top: 18vh; }

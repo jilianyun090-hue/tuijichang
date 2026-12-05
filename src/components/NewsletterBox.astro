@@ -1,28 +1,26 @@
 ---
 ---
 
-<div class="border border-slate-200 bg-slate-50 p-6 sm:p-8">
-  <div class="grid gap-6 sm:grid-cols-[1fr_1.2fr] sm:items-center">
+<aside class="border border-slate-200 bg-slate-50 p-6 sm:p-8" aria-label="购前核验与站内工具快捷入口">
+  <div class="grid gap-6 sm:grid-cols-[1.15fr_1fr] sm:items-center">
     <div>
-      <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-brand-700">Weekly intelligence</span>
-      <h3 class="mt-2 text-xl font-extrabold text-slate-950">获取每周评测更新</h3>
+      <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-brand-700">Verification Toolkit</span>
+      <h3 class="mt-2 text-xl font-extrabold text-slate-950">购买前建议先完成三步核验</h3>
       <p class="mt-2 text-sm leading-relaxed text-slate-600">
-        新评测、节点速度变化、流媒体解锁状态，每周五发送，不做任何广告。
+        不同运营商和晚高峰时段表现差异较大。下单前建议先用横向参数表筛选候选，再用月付小套餐完成本地实测。
       </p>
     </div>
 
-    <div>
-      <form class="flex gap-2" onsubmit="return false;" aria-label="订阅表单">
-        <input
-          type="email"
-          placeholder="your@email.com"
-          class="min-w-0 flex-1 border border-slate-300 bg-white px-4 py-3 text-sm text-slate-800 placeholder-slate-400 transition-colors focus:border-brand-500"
-          aria-label="邮箱地址"
-          autocomplete="email"
-        />
-        <button type="submit" class="bg-ink px-5 py-3 text-sm font-bold text-[#fbf8f0] hover:bg-brand-700">订阅</button>
-      </form>
-      <p class="mt-2 text-[11px] text-slate-400">无垃圾邮件，随时退订。</p>
+    <div class="flex flex-wrap gap-2.5 sm:justify-end">
+      <a href="/compare/" class="btn-primary text-xs">
+        27 家参数横向对比
+      </a>
+      <a href="/blog/airport-trial-guide/" class="btn-secondary text-xs">
+        试用复测清单
+      </a>
+      <a href="/rss.xml" class="btn-secondary text-xs">
+        RSS 订阅更新
+      </a>
     </div>
   </div>
-</div>
+</aside>

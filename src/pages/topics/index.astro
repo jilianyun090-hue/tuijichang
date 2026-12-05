@@ -6,7 +6,13 @@ import { getCollection } from 'astro:content';
 import { SITE } from '../../data/site';
 
 const allTopics = await getCollection('topics', ({ data }) => !data.draft);
-const sorted = allTopics.sort((a, b) => a.data.order - b.data.order);
+const allPosts = await getCollection('blog', ({ data }) => !data.draft);
+const sorted = allTopics
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((topic) => ({
+    topic,
+    matchedCount: allPosts.filter((p) => p.data.tags.some((t) => topic.data.tags.includes(t))).length,
+  }));
 
 const topicsBreadcrumbSchema = {
   '@type': 'BreadcrumbList',
@@ -34,12 +40,12 @@ const topicsBreadcrumbSchema = {
     />
 
     <div class="grid sm:grid-cols-2 gap-4">
-      {sorted.map((topic) => (
+      {sorted.map(({ topic, matchedCount }) => (
         <TopicCluster
           title={topic.data.title}
           description={topic.data.description}
           href={`/topics/${topic.slug}/`}
-          articleCount={topic.data.articleCount}
+          articleCount={matchedCount}
           tags={topic.data.tags}
         />
       ))}

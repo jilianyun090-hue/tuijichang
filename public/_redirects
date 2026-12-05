@@ -1,0 +1,3 @@
+# Legacy and renamed URLs -> canonical 301 redirects (Cloudflare Pages)
+/topics/example-topic /topics/streaming-unlock-guide/ 301
+/topics/example-topic/ /topics/streaming-unlock-guide/ 301

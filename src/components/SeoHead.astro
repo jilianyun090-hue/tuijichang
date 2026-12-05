@@ -37,36 +37,15 @@ const canonicalURL = canonical
   : new URL(Astro.url.pathname, SITE.url).href;
 const ogImageURL = new URL(ogImage, SITE.url).href;
 
-// Ensure every indexable page satisfies Bing's meta description sweet spot (110–155 chars)
+// Normalize meta description cleanly without injecting repetitive boilerplate across pages
 function buildSeoDescription(raw: string): string {
   const base = raw.trim().replace(/\s+/g, ' ');
-  if (base.length >= 110 && base.length <= 158) return base;
-
-  if (base.length > 158) {
-    return `${base.slice(0, 155).replace(/[，、；：,\s]+$/, '')}…`;
-  }
-
-  const kwText = keywords.slice(0, 3).join('、');
-  const topicText = kwText || articleSection || (title ? title.split(/[：:|｜\-—]/)[0].trim() : '机场节点与线路');
-  const suffix = type === 'article'
-    ? `本文结合实测维度拆解${topicText}的关键指标、操作步骤、延迟与稳定性核验方法及常见避坑建议，帮助按设备和网络场景快速判断。`
-    : `页面汇集${topicText}相关对比资料、线路协议说明、客户端配置与购买前核验清单，辅助按预算与使用场景做出理性选择。`;
-
-  const punct = /[。！？.!?]$/.test(base) ? '' : '。';
-  let combined = `${base}${punct}${suffix}`;
-  if (combined.length > 156) {
-    const shortSuffix = type === 'article'
-      ? `涵盖${topicText}核心指标、配置步骤、节点核验与常见问题解答。`
-      : `提供${topicText}参数对比、配置参考与购买前核验要点。`;
-    combined = `${base}${punct}${shortSuffix}`;
-  }
-  if (combined.length > 158) {
-    return `${combined.slice(0, 155).replace(/[，、；：,\s]+$/, '')}…`;
-  }
-  return combined;
+  if (base.length <= 158) return base;
+  return `${base.slice(0, 155).replace(/[，、；：,\s]+$/, '')}…`;
 }
 
 const seoDescription = buildSeoDescription(description);
+const normalizedKeywords = [...new Set(keywords.map((k) => k.trim()).filter(Boolean))].slice(0, 5);
 
 type JsonLdNode = Record<string, unknown>;
 
@@ -91,7 +70,9 @@ const organizationSchema: JsonLdNode = {
   ],
   logo: {
     '@type': 'ImageObject',
-    url: new URL('/favicon.svg', SITE.url).href,
+    url: new URL(SITE.ogImage, SITE.url).href,
+    width: SITE.ogImageWidth,
+    height: SITE.ogImageHeight,
   },
 };
 
@@ -118,7 +99,12 @@ const pageSchema: JsonLdNode = type === 'article'
       description: seoDescription,
       url: canonicalURL,
       mainEntityOfPage: { '@id': webpageId },
-      image: [ogImageURL],
+      image: [{
+        '@type': 'ImageObject',
+        url: ogImageURL,
+        width: SITE.ogImageWidth,
+        height: SITE.ogImageHeight,
+      }],
       inLanguage: SITE.lang,
       isAccessibleForFree: true,
       speakable: speakableSpec,
@@ -196,9 +182,10 @@ const serializedJsonLD = JSON.stringify(jsonLD).replace(/</g, '\\u003c');
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>{pageTitle}</title>
 <meta name="description" content={seoDescription} />
-<meta name="keywords"    content={keywords.length > 0 ? keywords.join(', ') : SITE.keywords} />
+{normalizedKeywords.length > 0 && <meta name="keywords" content={normalizedKeywords.join(', ')} />}
 <meta name="author"      content={SITE.author} />
 <link rel="canonical"    href={canonicalURL} />
+<link rel="alternate"    type="application/rss+xml" title={`${SITE.name} RSS 订阅`} href={`${SITE.url}/rss.xml`} />
 <link rel="alternate"    type="text/plain" title="LLMs.txt 站点知识索引" href={`${SITE.url}/llms.txt`} />
 <meta
   name="robots"
@@ -216,6 +203,8 @@ const serializedJsonLD = JSON.stringify(jsonLD).replace(/</g, '\\u003c');
 <meta property="og:title"       content={pageTitle} />
 <meta property="og:description" content={seoDescription} />
 <meta property="og:image"       content={ogImageURL} />
+<meta property="og:image:width" content={String(SITE.ogImageWidth)} />
+<meta property="og:image:height" content={String(SITE.ogImageHeight)} />
 <meta property="og:image:alt"   content={title ?? SITE.name} />
 <meta property="og:locale"      content={SITE.locale} />
 <meta property="og:site_name"   content={SITE.name} />

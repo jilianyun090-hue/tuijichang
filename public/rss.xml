@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>推机场 - 机场对比、客户端配置与购前核验指南</title>
+    <link>https://tuijichang.org/</link>
+    <description>推机场最新机场线路分析、Clash 与 Shadowrocket 配置教程及购前避坑指南。</description>
+    <language>zh-CN</language>
+    <atom:link href="https://tuijichang.org/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>2026 飞机场节点与 Clash 节点推荐指南：稳定线路、节点排序与避坑实测</title>
+      <link>https://tuijichang.org/blog/clash-airport-nodes-guide-2026/</link>
+      <guid isPermaLink="true">https://tuijichang.org/blog/clash-airport-nodes-guide-2026/</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+      <description>2026 飞机场节点与 Clash 节点推荐完整指南：按 IEPL/IPLC 专线、BGP 中转与直连三层架构拆解稳定机场筛选标准，详解 Clash Verge Rev / Mihomo 的 url-test 节点排序、晚高峰测速核验与主流高性价比品牌对比。</description>
+    </item>
+    <item>
+      <title>小火箭怎么自动选择节点？Shadowrocket 延迟测试、节点排序与故障转移教程</title>
+      <link>https://tuijichang.org/blog/shadowrocket-auto-select-node-sorting-guide/</link>
+      <guid isPermaLink="true">https://tuijichang.org/blog/shadowrocket-auto-select-node-sorting-guide/</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+      <description>详解小火箭怎么自动选择节点与 Shadowrocket 节点排序方法：覆盖 URL-Test 自动测速选优、Fallback 故障转移、TCP 与 URL 连通性测试区别、节点按延迟自动排序，以及防止晚高峰频繁切换导致 ChatGPT 与流媒体掉线的实用设置。</description>
+    </item>
+    <item>
+      <title>小火箭共享账号网站靠谱吗？2026 Shadowrocket 安全下载与防锁机指南</title>
+      <link>https://tuijichang.org/blog/shadowrocket-shared-apple-id-safety-guide-2026/</link>
+      <guid isPermaLink="true">https://tuijichang.org/blog/shadowrocket-shared-apple-id-safety-guide-2026/</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+      <description>搜索小火箭共享账号网站免费下载 Shadowrocket 时如何避免 iPhone 锁机与隐私泄露？本文拆解公共美区 Apple ID 登录 App Store 与 iCloud 的安全边界、常见钓鱼套路、自建美区账号正规购买流程及小火箭节点配置要点。</description>
+    </item>
+    <item>
+      <title>机场节点速度测试与IP质量检测完全指南</title>
+      <link>https://tuijichang.org/blog/airport-node-speed-testing-guide/</link>
+      <guid isPermaLink="true">https://tuijichang.org/blog/airport-node-speed-testing-guide/</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+      <description>手把手演示如何科学测试机场节点的真实性能：分阶段完成连接可用性核验、延迟与抖动测量、晚高峰持续带宽吞吐、出口 IP 纯净度检查与流量倍率核对，避免被白天单次测速截图误导并筛选出全天候稳定顺手的优质节点。</description>
+    </item>
+    <item>
+      <title>Clash 节点与小火箭节点详细对比：选择指南</title>
+      <link>https://tuijichang.org/blog/clash-vs-shadowrocket-node-comparison/</link>
+      <guid isPermaLink="true">https://tuijichang.org/blog/clash-vs-shadowrocket-node-comparison/</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+      <description>深度对比 Clash 与 Shadowrocket（小火箭）在支持平台、节点协议兼容、分流规则灵活度、购买成本及日常维护难度上的核心差异，帮你根据 Windows/Mac/iOS/Android 设备组合选择最合适的客户端生态。</description>
+    </item>
+    <item>
+      <title>小火箭节点购买指南与配置教程：从选择到优化</title>
+      <link>https://tuijichang.org/blog/shadowrocket-node-purchasing-guide/</link>
+      <guid isPermaLink="true">https://tuijichang.org/blog/shadowrocket-node-purchasing-guide/</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+      <description>2026 年 iOS 小火箭节点购买与 Shadowrocket 配置全攻略：拆解购买前在月流量、线路架构与设备数上的三个核心决策，完整演示订阅链接导入、规则分流、延迟测速与自动选优设置，并附带常见断连与订阅更新排障指南。</description>
+    </item>
+    <item>
+      <title>机场评价怎么看：用户反馈、测速截图与售后记录核验方法</title>
+      <link>https://tuijichang.org/blog/airport-review-verification-guide/</link>
+      <guid isPermaLink="true">https://tuijichang.org/blog/airport-review-verification-guide/</guid>
+      <pubDate>Mon, 26 Oct 2026 00:00:00 GMT</pubDate>
+      <description>面对满屏五星好评和单次满速截图，怎样判断一篇机场测评究竟是否可信？本文教你区分营销软文评价与可复现技术证据，从测速样本时段、本地运营商环境、长期用户真实差评以及售后工单响应记录四个角度完成客观核验。</description>
+    </item>
+    <item>
+      <title>稳定节点和稳定线路怎么判断：晚高峰、丢包与备用入口检查</title>
+      <link>https://tuijichang.org/blog/stable-node-line-check-guide/</link>
+      <guid isPermaLink="true">https://tuijichang.org/blog/stable-node-line-check-guide/</guid>
+      <pubDate>Mon, 26 Oct 2026 00:00:00 GMT</pubDate>
+      <description>如何自己动手判断一家机场的节点和线路到底稳不稳？本文理清落地节点、国内入口与跨境线路三者关系，教你把延迟、抖动和丢包分开测量，在晚高峰结合目标应用真实负载检查备用入口冗余，完成购买前最可靠的独立复测。</description>
+    </item>
+    <item>
+      <title>VPN软件推荐与VPN机场区别：新手如何选择连接方式</title>
+      <link>https://tuijichang.org/blog/vpn-software-vs-airport-guide/</link>
+      <guid isPermaLink="true">https://tuijichang.org/blog/vpn-software-vs-airport-guide/</guid>
+      <pubDate>Mon, 26 Oct 2026 00:00:00 GMT</pubDate>
+      <description>新手分不清一体式商业 VPN 软件和机场节点订阅该选哪一种？本文从安装上手门槛、客户端生态灵活度、真实月度总成本、隐私信任模型及日常维护精力五个角度对比两者差异，按四种典型使用场景帮你快速分流做出合适选择。</description>
+    </item>
+    <item>
+      <title>黑喵 AI 中转站测评：模型中转注册与使用核对指南</title>
+      <link>https://tuijichang.org/blog/heimao-ai-review-2026/</link>
+      <guid isPermaLink="true">https://tuijichang.org/blog/heimao-ai-review-2026/</guid>
+      <pubDate>Tue, 13 Oct 2026 00:00:00 GMT</pubDate>
+      <description>黑喵 AI 中转站适合哪些个人开发或日常多模型调用场景？本文从官方注册入口核验、支持模型列表、API 接口兼容度、余额充值与扣费透明度、数据隐私边界及调用超时异常排查整理出一套注册前后必查的实用评估清单。</description>
+    </item>
+    <item>
+      <title>科技狐 AI 中转站测评：多模型验证、隐私与工单核对指南</title>
+      <link>https://tuijichang.org/blog/keji-hu-review-2026/</link>
+      <guid isPermaLink="true">https://tuijichang.org/blog/keji-hu-review-2026/</guid>
+      <pubDate>Tue, 13 Oct 2026 00:00:00 GMT</pubDate>
+      <description>准备试用科技狐 AI 中转站前应该重点验证哪些项目？本文围绕多模型输出一致性与接口兼容检测、API Key 权限与消费限额设置、隐私与请求日志条款审查以及工单售后响应速度，整理一套小额脱敏的开发者实测核对流程。</description>
+    </item>
+    <item>
+      <title>快AI 中转站测评：API 模型调用、余额与密钥安全指南</title>
+      <link>https://tuijichang.org/blog/kuai-ai-review-2026/</link>
+      <guid isPermaLink="true">https://tuijichang.org/blog/kuai-ai-review-2026/</guid>
+      <pubDate>Tue, 13 Oct 2026 00:00:00 GMT</pubDate>
+      <description>快AI 模型中转站注册与接入前的实用评估指南：详细说明如何核对 OpenAI 兼容接口路径、检验可用模型列表与计费倍率、控制小额预充余额风险、合理隔离 API 密钥权限，以及遇到调用超时或限流报错时的故障定位方法。</description>
+    </item>
+    <item>
+      <title>犀速AI 中转站测评：注册入口、余额额度与开发者接入指南</title>
+      <link>https://tuijichang.org/blog/xisu-ai-review-2026/</link>
+      <guid isPermaLink="true">https://tuijichang.org/blog/xisu-ai-review-2026/</guid>
+      <pubDate>Tue, 13 Oct 2026 00:00:00 GMT</pubDate>
+      <description>犀速AI 中转站注册与 API 接入前的实用测评核对清单：系统说明如何核验官方注册入口真伪、确认账户余额与按量扣费规则、验证开发者最小接入流程与可用模型权限，并提醒重点审阅隐私政策与服务条款以规避敏感数据风险。</description>
+    </item>
+    <item>
+      <title>Clash 机场推荐新手清单：订阅兼容与购买前核对</title>
+      <link>https://tuijichang.org/blog/clash-airport-beginner-checklist-2026/</link>
+      <guid isPermaLink="true">https://tuijichang.org/blog/clash-airport-beginner-checklist-2026/</guid>
+      <pubDate>Sun, 11 Oct 2026 00:00:00 GMT</pubDate>
+      <description>准备搭配 Clash 使用机场的新手必看购买前核对清单：梳理设备系统与 Mihomo 内核版本确认、订阅格式与协议兼容性六项必问清单，区分“能导入”与“长期稳定好用”的差别，并附带用小额月付完成本地验收的可执行步骤。</description>
+    </item>
+    <item>
+      <title>公益机场与免费机场怎么选：识别来源、隐私和退出风险</title>
+      <link>https://tuijichang.org/blog/public-benefit-airport-guide-2026/</link>
+      <guid isPermaLink="true">https://tuijichang.org/blog/public-benefit-airport-guide-2026/</guid>
+      <pubDate>Sun, 11 Oct 2026 00:00:00 GMT</pubDate>
+      <description>公益机场、公开免费节点与商业机场试用包在运营主体和风险边界上完全不同。本文提供运营透明度检查、客户端最小权限控制、敏感账号与订阅安全隔离及故障备用退出机制核对表，帮助低预算用户理性判断免费资源的适用范围。</description>
+    </item>
+    <item>
+      <title>2026 VPN、机场与自建节点全架构对比：协议演进与高阶配置路线图</title>
+      <link>https://tuijichang.org/blog/best-vpn-airport-2026/</link>
+      <guid isPermaLink="true">https://tuijichang.org/blog/best-vpn-airport-2026/</guid>
+      <pubDate>Sat, 10 Oct 2026 00:00:00 GMT</pubDate>
+      <description>从网络工程视角深度对比一体式商业 VPN、专线机场订阅与自建 VPS 节点在传输协议、跨境路由、TCO 全周期成本、隐私边界及多端运维上的本质差异，附 SS-2022/VLESS/Hysteria2 协议解析与主备容灾架构。</description>
+    </item>
+    <item>
+      <title>如何选择适合自己的机场？完整决策框架（2026版）</title>
+      <link>https://tuijichang.org/blog/how-to-choose-airport/</link>
+      <guid isPermaLink="true">https://tuijichang.org/blog/how-to-choose-airport/</guid>
+      <pubDate>Fri, 09 Oct 2026 00:00:00 GMT</pubDate>
+      <description>从零构建 2026 年机场选购完整决策框架：依次拆解日常浏览、4K 流媒体、AI 工具与联机游戏等核心场景需求、月度预算模型、协议与客户端技术匹配及服务商可靠性核验清单，用清晰步骤帮你避开营销夸大与跑路陷阱。</description>
+    </item>
+    <item>
+      <title>Clash 完全使用教程：从入门到精通（2026最新版）</title>
+      <link>https://tuijichang.org/blog/clash-tutorial-beginners/</link>
+      <guid isPermaLink="true">https://tuijichang.org/blog/clash-tutorial-beginners/</guid>
+      <pubDate>Thu, 08 Oct 2026 00:00:00 GMT</pubDate>
+      <description>2026最新版 Clash 完全使用教程，系统讲解 Clash Verge Rev、ClashX 与安卓端安装下载、飞机场节点订阅导入、Mihomo 内核规则分流、url-test 自动测速排序及 TUN 模式配置，助新手快速上手。</description>
+    </item>
+    <item>
+      <title>ChatGPT、Claude、Gemini 地区节点怎么选？</title>
+      <link>https://tuijichang.org/blog/ai-airport-region-guide/</link>
+      <guid isPermaLink="true">https://tuijichang.org/blog/ai-airport-region-guide/</guid>
+      <pubDate>Sat, 03 Oct 2026 00:00:00 GMT</pubDate>
+      <description>系统对比 ChatGPT、Claude 与 Gemini 对访问地区的官方限制条件，教你建立共同可用地区清单、核验节点真实出口 IP 并保持账号、DNS 与设备时区一致，从根源降低频繁跨区切换触发的风控与会话中断，附实操对照表。</description>
+    </item>
+    <item>
+      <title>AI API 中转站和机场节点有什么区别？</title>
+      <link>https://tuijichang.org/blog/ai-api-relay-vs-airport/</link>
+      <guid isPermaLink="true">https://tuijichang.org/blog/ai-api-relay-vs-airport/</guid>
+      <pubDate>Sat, 03 Oct 2026 00:00:00 GMT</pubDate>
+      <description>全面对比 AI API 中转站与机场节点在访问链路、Token 计费结构、API Key 权限管理、模型兼容性、数据隐私边界及故障排查责任上的本质差异，帮开发者和日常用户按调用量与合规需求选出更稳妥的接入方案。</description>
+    </item>
+    <item>
+      <title>AI 工具需要怎样的 IP？纯净度、地区与稳定性指南</title>
+      <link>https://tuijichang.org/blog/ai-ip-purity-guide/</link>
+      <guid isPermaLink="true">https://tuijichang.org/blog/ai-ip-purity-guide/</guid>
+      <pubDate>Sat, 03 Oct 2026 00:00:00 GMT</pubDate>
+      <description>深入解析 ChatGPT、Claude 与 Gemini 场景下常被提及的 IP 纯净度概念，区分数据中心 IP、原生 IP、住宅与家宽 IP 的真实属性及共享程度对风控的影响，提供可复现的地区、ASN 与出口信誉核验流程。</description>
+    </item>
+    <item>
+      <title>AI 中转服务怎么选？费用、模型与风控核验清单</title>
+      <link>https://tuijichang.org/blog/ai-relay-service-selection/</link>
+      <guid isPermaLink="true">https://tuijichang.org/blog/ai-relay-service-selection/</guid>
+      <pubDate>Sat, 03 Oct 2026 00:00:00 GMT</pubDate>
+      <description>梳理挑选第三方 AI 模型中转站前的核心核验清单：从运营主体透明度、模型来源真实性、OpenAI/Claude API 兼容范围、充值余额风险、密钥权限控制到日志隐私和故障切换方案，帮开发者避开低价套壳陷阱。</description>
+    </item>
+    <item>
+      <title>AI中转站隐私指南：机场日志、API记录与账号数据边界</title>
+      <link>https://tuijichang.org/blog/ai-service-privacy-guide/</link>
+      <guid isPermaLink="true">https://tuijichang.org/blog/ai-service-privacy-guide/</guid>
+      <pubDate>Sat, 03 Oct 2026 00:00:00 GMT</pubDate>
+      <description>沿着一条 AI 请求经过本地客户端、机场节点、第三方中转站与官方平台的完整链路，拆解各环节分别能接触到的元数据与对话内容，提供提示词脱敏、API Key 分级权限管理及主副账号隔离的实用隐私保护清单。</description>
+    </item>
+    <item>
+      <title>多设备使用 AI 工具：机场节点与客户端配置指南</title>
+      <link>https://tuijichang.org/blog/ai-tools-multi-device-guide/</link>
+      <guid isPermaLink="true">https://tuijichang.org/blog/ai-tools-multi-device-guide/</guid>
+      <pubDate>Sat, 03 Oct 2026 00:00:00 GMT</pubDate>
+      <description>面向同时在 Windows、macOS、iPhone 与 iPad 上使用 ChatGPT、Claude 和 Gemini 的多端用户，详解如何统一常用出口地区、同步客户端分流规则、核对机场同时在线设备限制并防范多端异地登录风控。</description>
+    </item>
+    <item>
+      <title>机场审计日志与隐私边界：服务商能看到什么？</title>
+      <link>https://tuijichang.org/blog/airport-audit-privacy-guide/</link>
+      <guid isPermaLink="true">https://tuijichang.org/blog/airport-audit-privacy-guide/</guid>
+      <pubDate>Sat, 03 Oct 2026 00:00:00 GMT</pubDate>
+      <description>客观说明机场服务商在连接日志、流量元数据、HTTPS 内容加密与服务端审计规则上的实际技术边界，教你正确解读宣传中的“无日志”声明，并从本地 DNS 解析、客户端权限和高敏感业务隔离给出可执行的风控建议。</description>
+    </item>
+    <item>
+      <title>机场官网、备用网址与机场入口如何安全核验</title>
+      <link>https://tuijichang.org/blog/airport-backup-url-guide/</link>
+      <guid isPermaLink="true">https://tuijichang.org/blog/airport-backup-url-guide/</guid>
+      <pubDate>Sat, 03 Oct 2026 00:00:00 GMT</pubDate>
+      <description>遇到机场主域名打不开或疑似失效时，如何通过历史公告、订阅面板地址、HTTPS 证书及官方频道交叉验证备用网址？本文列出识别高仿钓鱼站点、核对最新发布页与防范账号凭据及订阅链接泄露的实用安全核验步骤。</description>
+    </item>
+    <item>
+      <title>机场无法连接怎么办？节点超时与全红排查教程</title>
+      <link>https://tuijichang.org/blog/airport-connection-timeout-fix/</link>
+      <guid isPermaLink="true">https://tuijichang.org/blog/airport-connection-timeout-fix/</guid>
+      <pubDate>Sat, 03 Oct 2026 00:00:00 GMT</pubDate>
+      <description>机场节点测速全红、连接超时或显示已连接却始终打不开网页怎么办？按排查优先级依次检查本地直连网络、套餐流量与订阅同步状态、多地区节点交叉切换及客户端代理与系统时间设置，帮你快速定位并修复真实故障层级。</description>
+    </item>
+    <item>
+      <title>机场优惠、折扣和优惠码怎么判断是否值得买？</title>
+      <link>https://tuijichang.org/blog/airport-coupon-discount-guide/</link>
+      <guid isPermaLink="true">https://tuijichang.org/blog/airport-coupon-discount-guide/</guid>
+      <pubDate>Sat, 03 Oct 2026 00:00:00 GMT</pubDate>
+      <description>面对机场节日大促、限时倒计时、超低年付折扣和各类优惠码，如何辨别真实让利还是营销套路？本文教你核算折后真实月均单价、核对续费与退款条款、验证优惠码官方来源，避开高额预付风险与先涨后降的虚假促销陷阱。</description>
+    </item>
+    <item>
+      <title>机场免费试用靠谱吗？体验套餐与试用节点风险指南</title>
+      <link>https://tuijichang.org/blog/airport-free-trial-guide/</link>
+      <guid isPermaLink="true">https://tuijichang.org/blog/airport-free-trial-guide/</guid>
+      <pubDate>Sat, 03 Oct 2026 00:00:00 GMT</pubDate>
+      <description>免费试用节点和低价体验包到底值不值得作为购买依据？本文区分四类常见试用渠道，指出试用节点与正式套餐可能存在的线路差异和误判陷阱，并给出一套安全获取试用、隔离隐私且能真实评估晚高峰质量的完整测试流程。</description>
+    </item>
+    <item>
+      <title>机场节点命名怎么看：地区、倍率、协议与线路标识</title>
+      <link>https://tuijichang.org/blog/airport-node-naming-guide/</link>
+      <guid isPermaLink="true">https://tuijichang.org/blog/airport-node-naming-guide/</guid>
+      <pubDate>Sat, 03 Oct 2026 00:00:00 GMT</pubDate>
+      <description>逐项拆解机场节点列表中常见的地区代码、国旗图标、倍率数字以及 IPLC、IEPL、BGP、原生、住宅、Shadowsocks、VLESS、Trojan 等命名标签含义，同时提醒你为何不能仅凭名称轻信线路质量，附实测核对要点。</description>
+    </item>
+  </channel>
+</rss>

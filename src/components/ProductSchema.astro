@@ -18,10 +18,9 @@ const {
   name,
   description,
   url,
-  image = `${SITE.url}/favicon.svg`,
+  image = `${SITE.url}${SITE.ogImage}`,
   brand = SITE.name,
   rating,
-  reviewCount = 1,
   price,
   priceCurrency = 'CNY',
   availability = 'InStock',
@@ -41,14 +40,20 @@ const productSchema: Record<string, unknown> = {
   },
 };
 
-// Add aggregateRating if rating is provided
+// Use editorial Review schema rather than single-entry AggregateRating
 if (rating !== undefined && rating > 0) {
-  productSchema.aggregateRating = {
-    '@type': 'AggregateRating',
-    ratingValue: rating,
-    bestRating: 10,
-    worstRating: 0,
-    ratingCount: reviewCount,
+  productSchema.review = {
+    '@type': 'Review',
+    author: {
+      '@type': 'Organization',
+      name: SITE.name,
+    },
+    reviewRating: {
+      '@type': 'Rating',
+      ratingValue: rating,
+      bestRating: 10,
+      worstRating: 0,
+    },
   };
 }
 

@@ -75,7 +75,7 @@ for (const article of articles) {
 
   if (title.length > 70) errors.push(`${file}: title 超过 70 字符 (${title.length})`);
   if (description.length > 160) errors.push(`${file}: description 超过 160 字符 (${description.length})`);
-  if (description.length > 0 && description.length < 45) warnings.push(`${file}: description 偏短 (${description.length})`);
+  if (description.length > 0 && description.length < 90) warnings.push(`${file}: description 偏短 (${description.length}，建议 95-155 字符)`);
   if (!allowedCategories.has(data.category)) errors.push(`${file}: 未注册分类 ${data.category}`);
   if (chars < 1800) errors.push(`${file}: 正文可见字符不足 1800 (${chars})`);
   if (h2 < 3) warnings.push(`${file}: 二级标题不足 3 个 (${h2})`);
@@ -99,6 +99,19 @@ const keywordCoverage = focusKeywords.map((keyword) => ({
   articles: articles.filter((article) => `${article.data.title ?? ''} ${(article.data.tags ?? []).join(' ')} ${article.body}`.includes(keyword)).length,
   mentions: allText.split(keyword).length - 1,
 }));
+
+// Warn against mass-refreshing updatedDate on the same day (freshness manipulation risk)
+const updatedDateCounts = new Map();
+for (const article of articles) {
+  const ud = article.data.updatedDate;
+  if (!ud) continue;
+  updatedDateCounts.set(ud, (updatedDateCounts.get(ud) ?? 0) + 1);
+}
+for (const [date, count] of updatedDateCounts.entries()) {
+  if (count >= 25) {
+    warnings.push(`大量文章 (${count} 篇) 共享同一 updatedDate (${date})：如非实质改写，切勿批量刷日期以免触发搜索引擎降权`);
+  }
+}
 
 console.log(`内容 SEO 审核：${articles.length} 篇文章`);
 console.log(`错误 ${errors.length} 项，提醒 ${warnings.length} 项`);

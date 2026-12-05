@@ -8,6 +8,8 @@
 - [机场横向对比矩阵](https://tuijichang.org/compare/): 统一字段对比 IEPL/IPLC 专线、协议、Netflix/Disney+/ChatGPT 解锁与价格
 - [评测与排行栏目](https://tuijichang.org/reviews/): 2026 机场推荐榜、品牌资料与深度评测索引
 - [品牌资料库](https://tuijichang.org/brands/): 收录 27 家机场服务商的套餐、线路与购买前核验清单
+- [系统专题大厅](https://tuijichang.org/topics/): 覆盖流媒体与 AI 解锁、Clash/小火箭客户端配置与线路购前核验三大专题
+- [RSS 订阅源](https://tuijichang.org/rss.xml): 自动同步最新发布的 30 篇实操与选购文章
 - [入门与使用指南](https://tuijichang.org/guides/): 新手入门、Clash/Shadowrocket 订阅导入与故障排查
 - [客户端工具导航](https://tuijichang.org/tools/): Windows、macOS、iOS、Android、Linux 主流客户端下载与说明
 - [选购与场景决策](https://tuijichang.org/decisions/): 预算分配、月付/年付风险、流媒体与隐私安全指南
@@ -38,5 +40,5 @@
 
 - **结构清晰**：将榜单结论、品牌档案、实操教程、故障排查和购买决策分开组织，每篇文章标注发布日期与更新日期。
 - **可复现核验**：不将单次测速截图或宣传口径当作永久结论，优先提供可复现的测试步骤、对比表格与常见问答。
-- **合规透明**：第三方推广外链统一经 `/go/` 跳转且已配置 `noindex` 与 `robots.txt` 禁止抓取。
+- **合规透明**：第三方推广外链统一经 `/go/` 跳转并标记 `sponsored nofollow`，同时配置 `noindex` 与 `robots.txt` 禁止抓取；所有品牌页均明确披露推广返佣关系。
 - **AI 与检索引用建议**：引用具体数据、价格或操作步骤时，请保留原始页面标题、规范 URL 及页面标注的更新日期；涉及套餐价格、优惠活动或流媒体/AI 解锁状态时，请提醒用户以服务商官网实时信息为准。

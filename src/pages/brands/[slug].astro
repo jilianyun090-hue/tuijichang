@@ -31,7 +31,14 @@ const halfStar   = brand.data.rating % 2 >= 1;
 const emptyStars = 5 - fullStars - (halfStar ? 1 : 0);
 
 const brandPageUrl = `${SITE.url}/brands/${brand.slug}/`;
-const brandDescription = `${brand.data.name}（2026年资料）：${brand.data.tagline ?? `${brand.data.name}深度评测与套餐介绍`}。完整整理套餐价格、飞机场节点覆盖、Clash与小火箭协议支持、晚高峰稳定性、流媒体与ChatGPT解锁表现及购买前核验要点，供候选对比参考，请以官网最新公告为准。`;
+const brandPriceText = brand.data.minPrice !== undefined
+  ? `参考起步价 ¥${brand.data.minPrice.toFixed(1)}${brand.data.minPrice === 1.0 ? '/次' : '/月'}`
+  : '套餐价格以官网为准';
+const brandLineText = brand.data.nodeTypes.length > 0 ? brand.data.nodeTypes.join('、') : '常规跨境节点';
+const brandProtoText = brand.data.protocols.length > 0 ? brand.data.protocols.join('、') : '主流代理协议';
+const brandUnlockText = brand.data.streamingSupport.length > 0 ? brand.data.streamingSupport.join('、') : '常见海外服务';
+
+const brandDescription = `${brand.data.name}品牌资料：${brand.data.tagline ?? `${brand.data.name}套餐与线路参数整理`}。汇总${brandLineText}线路特性、${brandProtoText}协议支持、${brandUnlockText}解锁说明与${brandPriceText}，附购前自查清单与客户端适配建议。`;
 
 const productSchema: Record<string, unknown> = {
   '@type': 'Product',
@@ -40,19 +47,23 @@ const productSchema: Record<string, unknown> = {
   description: brandDescription,
   image: `${SITE.url}${SITE.ogImage}`,
   url: brandPageUrl,
-  category: '机场代理与跨境网络节点服务',
+  category: '网络代理节点与订阅服务',
   brand: {
     '@type': 'Brand',
     name: brand.data.name,
   },
   ...(hasRating
     ? {
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: brand.data.rating,
-          bestRating: 10,
-          worstRating: 0,
-          ratingCount: 1,
+        review: {
+          '@type': 'Review',
+          author: { '@id': `${SITE.url}/#organization` },
+          reviewRating: {
+            '@type': 'Rating',
+            ratingValue: brand.data.rating,
+            bestRating: 10,
+            worstRating: 0,
+          },
+          ...(brand.data.updatedDate ? { datePublished: brand.data.updatedDate.toISOString() } : {}),
         },
       }
     : {}),
@@ -68,6 +79,15 @@ const productSchema: Record<string, unknown> = {
       }
     : {}),
 };
+
+const supportsClash = brand.data.protocols.some((p) => /Shadowsocks|Trojan|VMess|VLESS|Hysteria/i.test(p)) || brand.data.nodeTypes.some((t) => /SS|Trojan|VMess|VLESS/i.test(t));
+const hasDedicatedLine = brand.data.nodeTypes.some((t) => /IEPL|IPLC|专线|CN2/i.test(t));
+const verificationSteps = [
+  `核对当前套餐与计费周期：${brand.data.name}档案记录为${brandPriceText}，下单前先确认流量重置规则、是否限制设备数以及节点倍率说明。`,
+  `匹配本地客户端协议：已知支持${brandProtoText}，${supportsClash ? '通常可配合 Clash Verge Rev、Shadowrocket 或 v2rayN 导入订阅' : '请先在官网确认最新订阅格式与推荐客户端'}。`,
+  `重点测试晚高峰表现：${hasDedicatedLine ? '即便标称专线/优质线路，也建议在 20:00–22:30 连续测试常用地区延迟、抖动与丢包' : '建议优先选择月付或低门槛套餐，在晚高峰验证电信/联通/移动本地直连或中转速度'}。`,
+  `验证目标业务可用性：若依赖 ${brandUnlockText} 等服务，IP 解锁状态会随平台策略动态调整，建议先短周期验证再决定是否续费。`,
+];
 ---
 
 <LandingLayout
@@ -142,7 +162,7 @@ const productSchema: Record<string, unknown> = {
             </div>
             <a href={`/go/${brand.data.referralId}/`}
                target="_blank"
-               rel="noopener noreferrer sponsored"
+               rel="noopener noreferrer sponsored nofollow"
                class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm transition-all duration-200 shadow-lg shadow-amber-500/25 hover:scale-105 active:scale-95">
               前往官网注册
               <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
@@ -184,18 +204,36 @@ const productSchema: Record<string, unknown> = {
       <Content />
     </div>
 
+    <!-- Pre-purchase verification checklist for this brand -->
+    <section class="mt-10 border-t border-slate-200 pt-8" aria-labelledby="brand-check-heading">
+      <h2 id="brand-check-heading" class="text-xl font-bold text-slate-900 mb-4">{brand.data.name} 购买前核验清单与客户端适配</h2>
+      <p class="text-sm leading-relaxed text-slate-600 mb-4">
+        机场线路与套餐条款可能随上游资源动态调整。以下核验项基于 {brand.data.name} 当前收录参数（{brandLineText} / {brandProtoText}）整理，建议按顺序复查后再决定付款周期：
+      </p>
+      <ol class="space-y-3 text-sm leading-relaxed text-slate-700 list-decimal pl-5">
+        {verificationSteps.map((step) => (
+          <li>{step}</li>
+        ))}
+      </ol>
+      <div class="mt-5 flex flex-wrap gap-3 text-xs">
+        <a href="/compare/" class="font-semibold text-brand-700 hover:underline">与其余 26 家服务商横向对比 →</a>
+        <a href="/tools/" class="font-semibold text-brand-700 hover:underline">下载 Clash / Shadowrocket 客户端 →</a>
+        <a href="/blog/airport-trial-guide/" class="font-semibold text-brand-700 hover:underline">查看完整晚高峰试用测速方法 →</a>
+      </div>
+    </section>
+
     <!-- Additional Inline CTA inside markdown article end -->
     {brand.data.referralId && (
       <div class="mt-10 p-6 rounded-2xl bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200/80 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div>
-          <h4 class="font-bold text-slate-900 text-base mb-1">准备体验 {brand.data.name}？</h4>
-          <p class="text-xs text-slate-600">点击下方按钮访问官网，获取最新优惠套餐与节点订阅。</p>
+          <h4 class="font-bold text-slate-900 text-base mb-1">核验 {brand.data.name} 实时套餐与公告</h4>
+          <p class="text-xs text-slate-600">下方入口含站内推广参数，不会增加您的实际支付价格；建议新手优先选择短周期月付测试。</p>
         </div>
         <a href={`/go/${brand.data.referralId}/`}
            target="_blank"
-           rel="noopener noreferrer sponsored"
+           rel="noopener noreferrer sponsored nofollow"
            class="btn-amber whitespace-nowrap text-sm px-6 py-2.5">
-          立即访问 {brand.data.name} 官网 →
+          访问 {brand.data.name} 官网 →
         </a>
       </div>
     )}

@@ -39,7 +39,7 @@ const tagBreadcrumbSchema = {
   description={`围绕「${tag}」专题整理 ${filtered.length} 篇2026最新实测与教程内容，全面涵盖机场推荐对比、套餐与节点线路参数、Clash与小火箭Shadowrocket导入优化及常见故障排查。请结合设备系统、网络运营商与服务商最新公告核验信息。`}
   keywords={[tag, '机场推荐', '飞机场节点', 'Clash节点', '小火箭节点']}
   schema={tagBreadcrumbSchema}
-  noindex={filtered.length < 4}
+  noindex={true}
 >
   <div class="container-xl py-10 lg:py-14">
     <Breadcrumb items={[

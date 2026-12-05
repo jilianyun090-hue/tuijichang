@@ -86,7 +86,7 @@ const hasVerifiedRating = rating > 0;
       <div class="flex items-center gap-2">
         <a href={`/brands/${slug}/`} class="text-xs font-bold text-slate-600 transition-transform group-hover:translate-x-0.5 group-hover:text-brand-600">评测 →</a>
         {referralId && (
-          <a href={`/go/${referralId}/`} target="_blank" rel="noopener noreferrer sponsored" class="bg-ink px-3 py-2 text-xs font-bold text-[#fbf8f0] hover:bg-brand-700">
+          <a href={`/go/${referralId}/`} target="_blank" rel="noopener noreferrer sponsored nofollow" class="bg-ink px-3 py-2 text-xs font-bold text-[#fbf8f0] hover:bg-brand-700">
             官网
           </a>
         )}
